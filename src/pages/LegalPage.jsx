@@ -1,4 +1,3 @@
-import TopBar from '../components/TopBar';
 import { useLanguage } from '../LanguageContext';
 import { privacyPolicy } from '../data/privacyPolicy';
 
@@ -31,7 +30,6 @@ function LegalPage({ which }) {
 
   return (
     <>
-      <TopBar />
       <main id="main-content" tabIndex={-1}>
         <div className="breadcrumb">
           <a href={`/${lang}`}>{ar ? 'الرئيسية' : 'Home'}</a>

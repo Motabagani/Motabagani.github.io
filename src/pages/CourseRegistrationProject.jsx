@@ -1,4 +1,3 @@
-import TopBar from '../components/TopBar';
 import { useLanguage } from '../LanguageContext';
 
 function CourseRegistrationProject() {
@@ -10,42 +9,41 @@ function CourseRegistrationProject() {
     work: 'برمجة',
     project: 'نظام تسجيل المقررات',
     year: '٢٠٢٤',
-    course: 'CSCI-UA 102 — هياكل البيانات',
+    course: 'CSCI-UA 102: هياكل البيانات',
     groupProject: 'مشروع جماعي',
     title: 'نظام تسجيل المقررات.',
-    deck: 'مشروع جافا OOP يحاكي منصة تسجيل مقررات جامعية — أدوار للمشرفين والطلاب، إدارة المقررات، تدفقات التسجيل، وتخزين دائم عبر Java serialization.',
+    deck: 'مشروع جافا OOP يحاكي منصة تسجيل مقررات جامعية: أدوار للمشرفين والطلاب، إدارة المقررات، تدفقات التسجيل، وتخزين دائم عبر Java serialization.',
     metaCourse: 'المقرر',
     metaStack: 'التقنيات',
     metaRole: 'الدور',
     metaSource: 'المصدر',
     metaCourseValue: 'CSCI-UA 102',
     metaStackValue: 'Java, ArrayList, .ser, CSV',
-    metaRoleValue: 'مشروع جماعي · متعاونان',
-    viewGithub: 'عرض على GitHub ←',
-    back: '← العودة إلى البرمجة',
+    metaRoleValue: 'مشروع جماعي، متعاونان',
+    viewGithub: 'عرض على GitHub',
+    back: 'العودة إلى البرمجة',
   } : {
     home: 'Home',
     work: 'Coding',
     project: 'Course Registration System',
     year: '2026',
-    course: 'NYU CSCI-UA 102 — Data Structures',
+    course: 'NYU CSCI-UA 102: Data Structures',
     groupProject: 'Group Project',
     title: 'Course Registration System.',
-    deck: 'A Java OOP project that simulates a university course-registration platform — admin and student roles, course management, enrollment workflows, and persistent storage via Java serialization.',
+    deck: 'A Java OOP project that simulates a university course-registration platform: admin and student roles, course management, enrollment workflows, and persistent storage via Java serialization.',
     metaCourse: 'Course',
     metaStack: 'Stack',
     metaRole: 'Role',
     metaSource: 'Source',
-    metaCourseValue: 'CSCI-UA 102 — Data Structures',
+    metaCourseValue: 'CSCI-UA 102: Data Structures',
     metaStackValue: 'Java, ArrayList, .ser, CSV',
-    metaRoleValue: 'Group project · 4 collaborators',
-    viewGithub: 'View on GitHub →',
-    back: '← Back to coding',
+    metaRoleValue: 'Group project, 4 collaborators',
+    viewGithub: 'View on GitHub',
+    back: 'Back to coding',
   };
 
   return (
     <>
-      <TopBar />
 
       <div className="breadcrumb breadcrumb--narrow">
         <a href={`/${lang}`}>{L.home}</a>
@@ -120,7 +118,7 @@ function EnglishProse() {
   return (
     <article className="prose narrow">
       <p className="lead">
-        The brief was a registration system for a small university — but the
+        The brief was a registration system for a small university, but the
         real exercise was practicing the OOP fundamentals that make a codebase{' '}
         <em>survive contact with real users</em>: clean inheritance, well-scoped
         interfaces, and persistence that doesn't lose your data between runs.
@@ -138,7 +136,7 @@ function EnglishProse() {
       <p>
         The codebase is built around a single abstract <code>User</code> class
         that <code>Admin</code> and <code>Student</code> both inherit from. Each
-        role implements its own behavior contract — <code>AdminActions</code>{' '}
+        role implements its own behavior contract, <code>AdminActions</code>{' '}
         for admin capabilities, <code>StudentInterface</code> for student-facing
         actions. This split keeps responsibilities clear: a student object
         literally cannot delete a course, because that method isn't on its
@@ -188,7 +186,7 @@ function EnglishProse() {
         On launch the system checks for a <code>CourseData.ser</code> file. If it
         exists, the saved course list is deserialized straight back into memory.
         If not, the system bootstraps from{' '}
-        <code>MyUniversityCourses.csv</code> — 29 NYU graduate CS courses — and
+        <code>MyUniversityCourses.csv</code>, 29 NYU graduate CS courses, and
         immediately writes a <code>.ser</code> so future launches are fast.
       </p>
 
@@ -212,7 +210,7 @@ function EnglishProse() {
       <h3>Role-gated menus</h3>
       <p>
         The <code>CRS</code> main class authenticates the user at startup, then
-        routes every menu selection through one of two handler methods —{' '}
+        routes every menu selection through one of two handler methods -{' '}
         <code>adminMenu()</code> or <code>studentMenu()</code>. State is saved
         back to disk on exit.
       </p>
@@ -228,22 +226,22 @@ function EnglishProse() {
       <h2>Features</h2>
       <div className="features">
         <div className="feature">
-          <div className="label">Admin · 01</div>
+          <div className="label">Admin 01</div>
           <h4>Full course CRUD</h4>
-          <p>Create, edit, delete, and inspect any course or section — with duplicate-section validation.</p>
+          <p>Create, edit, delete, and inspect any course or section, with duplicate-section validation.</p>
         </div>
         <div className="feature">
-          <div className="label">Admin · 02</div>
+          <div className="label">Admin 02</div>
           <h4>Roster &amp; enrollment views</h4>
           <p>List who's in any course, find every course a given student is in, see all full courses.</p>
         </div>
         <div className="feature">
-          <div className="label">Admin · 03</div>
+          <div className="label">Admin 03</div>
           <h4>Enrollment sort &amp; export</h4>
           <p>Sort the catalog by current enrollment (high → low); export full courses to a text file.</p>
         </div>
         <div className="feature">
-          <div className="label">Student · 04</div>
+          <div className="label">Student 04</div>
           <h4>Browse &amp; register</h4>
           <p>View all courses or just the open ones, register, withdraw, and see your personal schedule.</p>
         </div>
@@ -251,14 +249,14 @@ function EnglishProse() {
 
       <h2>What I'd do differently</h2>
       <ul>
-        <li><strong>Hash the passwords.</strong> Right now they're stored as plain strings — fine for a homework, not for anything real.</li>
+        <li><strong>Hash the passwords.</strong> Right now they're stored as plain strings, fine for a homework, not for anything real.</li>
         <li><strong>Use a <code>HashMap&lt;String, Course&gt;</code></strong> instead of linear-scanning an <code>ArrayList</code> on every lookup.</li>
         <li><strong>Replace the <code>Scanner</code>-based menu</strong> with a real CLI library or a simple GUI.</li>
         <li><strong>Add unit tests.</strong> Right now correctness is verified by hand-running the menus.</li>
       </ul>
 
       <p className="pull">
-        The most useful lesson wasn't the syntax — it was watching a clean
+        The most useful lesson wasn't the syntax, it was watching a clean
         interface quietly prevent entire categories of bugs.
       </p>
 
@@ -280,7 +278,7 @@ function ArabicProse() {
   return (
     <article className="prose narrow">
       <p className="lead">
-        كان المطلوب نظام تسجيل لجامعة صغيرة — لكن التمرين الحقيقي كان ممارسة
+        كان المطلوب نظام تسجيل لجامعة صغيرة، لكن التمرين الحقيقي كان ممارسة
         أساسيات البرمجة الكائنية التي تجعل الكود <em>قادراً على التعامل مع المستخدمين الحقيقيين</em>:
         وراثة نظيفة، واجهات محددة النطاق، وتخزين لا يفقد بياناتك بين التشغيلات.
       </p>
@@ -295,7 +293,7 @@ function ArabicProse() {
       <h2>المعمارية</h2>
       <p>
         الكود مبني حول فئة مجردة واحدة <code>User</code> ترث منها كل من{' '}
-        <code>Admin</code> و<code>Student</code>. كل دور ينفذ عقد سلوكه الخاص —{' '}
+        <code>Admin</code> و<code>Student</code>. كل دور ينفذ عقد سلوكه الخاص -{' '}
         <code>AdminActions</code> لقدرات المشرف، و<code>StudentInterface</code> للإجراءات
         الموجهة للطلاب. هذا الفصل يبقي المسؤوليات واضحة.
       </p>
@@ -303,12 +301,12 @@ function ArabicProse() {
       <h2>أبرز التحديات</h2>
       <ul>
         <li><strong>التخزين الدائم</strong> عبر Java serialization مع احتياطي من ملف CSV.</li>
-        <li><strong>قوائم محمية بالأدوار</strong> — المشرف لا يستطيع فعل ما يفعله الطالب والعكس.</li>
+        <li><strong>قوائم محمية بالأدوار</strong>، المشرف لا يستطيع فعل ما يفعله الطالب والعكس.</li>
         <li><strong>مفاتيح مركبة للتسجيل</strong> لمنع التسجيل المزدوج في نفس القسم.</li>
       </ul>
 
       <p className="pull">
-        أهم درس لم يكن في القواعد — بل في مشاهدة كيف تمنع الواجهة النظيفة فئات كاملة
+        أهم درس لم يكن في القواعد، بل في مشاهدة كيف تمنع الواجهة النظيفة فئات كاملة
         من الأخطاء بهدوء.
       </p>
 

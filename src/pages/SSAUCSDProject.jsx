@@ -1,4 +1,3 @@
-import TopBar from '../components/TopBar';
 import { useLanguage } from '../LanguageContext';
 import { crumbFrom } from '../lib/nav';
 
@@ -52,20 +51,18 @@ function SSAUCSDProject() {
 
   return (
     <>
-      <TopBar />
       <main id="main-content" tabIndex={-1}>
         <div className="breadcrumb breadcrumb--ssa">
           <a href={`/${lang}`}>{ar ? 'الرئيسية' : 'Home'}</a>
           &nbsp;/&nbsp;
           {parent && <><a href={`/${lang}/${parent.path}`}>{ar ? parent.ar : parent.en}</a>&nbsp;/&nbsp; </>}
-          {ar ? 'النادي السعودي – UCSD' : 'SSA — UCSD'}
+          {ar ? 'النادي السعودي في UCSD' : 'SSA at UCSD'}
           <img src="/images/naqsh.png" alt="" className="hero-naqsh" />
         </div>
 
         <article className="ssa">
           {/* ---------- Title ---------- */}
           <header className="ssa-head">
-            <p className="ssa-eyebrow">{ar ? 'هوية بصرية' : 'Visual Identity'}</p>
             <h1 className="ssa-title">
               {ar
                 ? 'النادي السعودي في جامعة كاليفورنيا سان دييغو'
@@ -89,7 +86,7 @@ function SSAUCSDProject() {
               <div>
                 <span className="k">{ar ? 'النطاق' : 'Scope'}</span>
                 <span className="v">
-                  {ar ? 'شعار · ألوان · خطوط · رسومات' : 'Logo · Color · Type · Graphics'}
+                  {ar ? 'شعار، ألوان، خطوط، رسومات' : 'Logo, Color, Type, Graphics'}
                 </span>
               </div>
             </div>
@@ -103,8 +100,8 @@ function SSAUCSDProject() {
             <img src={LOGO} alt={ar ? 'شعار النادي السعودي' : 'Saudi Student Association mark'} />
             <p className="ssa-hero-cap">
               {ar
-                ? 'سيفان متقاطعان ورمح — التراث السعودي وهوية الجامعة في علامة واحدة'
-                : 'Crossed swords and a trident — Saudi heritage and the university in a single mark'}
+                ? 'سيفان متقاطعان ورمح، التراث السعودي وهوية الجامعة في علامة واحدة'
+                : 'Crossed swords and a trident, Saudi heritage and the university in a single mark'}
             </p>
           </section>
 
@@ -113,7 +110,7 @@ function SSAUCSDProject() {
             <h2 className="ssa-h2">{ar ? 'الفكرة' : 'The Mark'}</h2>
             <p className="ssa-lead">
               {ar
-                ? 'يدمج الشعار سيفَي الشعار الوطني السعودي المتقاطعين مع رمح «الترايتون» — رمز جامعة كاليفورنيا سان دييغو. تتحوّل نخلة الشعار السعودي إلى رمح، مرسومةً بحركة خطية عربية واحدة.'
+                ? 'يدمج الشعار سيفَي الشعار الوطني السعودي المتقاطعين مع رمح «الترايتون»، رمز جامعة كاليفورنيا سان دييغو. تتحوّل نخلة الشعار السعودي إلى رمح، مرسومةً بحركة خطية عربية واحدة.'
                 : "The mark fuses the two crossed swords of the Saudi national emblem with the trident of UC San Diego's Triton. The palm of Saudi heraldry is reimagined as the trident, drawn as a single Arabic calligraphic gesture."}
             </p>
             <p className="ssa-body">
@@ -143,7 +140,7 @@ function SSAUCSDProject() {
             </div>
 
             <div className="ssa-slot" style={{ marginTop: 16 }}>
-              <span>{ar ? 'النسخ الملوّنة والخطّية — قريبًا' : 'Full-colour & outline lockups — coming soon'}</span>
+              <span>{ar ? 'النسخ الملوّنة والخطّية، قريبًا' : 'Full-colour & outline lockups, coming soon'}</span>
               <span className="ssa-slot-file latin">public/images/ssa-logo-variants.png</span>
             </div>
           </section>
@@ -167,18 +164,18 @@ function SSAUCSDProject() {
             <h2 className="ssa-h2">{ar ? 'الخطوط' : 'Typography'}</h2>
             <div className="ssa-type">
               <div className="ssa-type-card">
-                <p className="ssa-type-label latin">Muli — English</p>
+                <p className="ssa-type-label latin">Muli, English</p>
                 <p className="ssa-type-en">
                   <span className="light">The Saudi Student Association</span><br />
                   at The University of California San Diego
                 </p>
-                <p className="ssa-type-glyphs latin">Aa Bb Cc · 0123456789</p>
+                <p className="ssa-type-glyphs latin">Aa Bb Cc  0123456789</p>
               </div>
 
               <div className="ssa-type-card">
-                <p className="ssa-type-label latin">HT Baybars — Arabic</p>
+                <p className="ssa-type-label latin">HT Baybars: Arabic</p>
                 <p className="ssa-type-ar">النادي السعودي في جامعة كاليفورنيا سان دييغو</p>
-                <p className="ssa-type-glyphs">أ ب ج · ٠١٢٣٤٥٦٧٨٩</p>
+                <p className="ssa-type-glyphs">أ ب ج  ٠١٢٣٤٥٦٧٨٩</p>
               </div>
             </div>
           </section>
@@ -188,16 +185,16 @@ function SSAUCSDProject() {
             <h2 className="ssa-h2">{ar ? 'الرسومات المساندة' : 'Supporting Graphics'}</h2>
             <p className="ssa-body" style={{ marginBottom: 24 }}>
               {ar
-                ? 'عائلة من الرسومات المستوحاة من حرم الجامعة والثقافة السعودية — مبنى المكتبة، والدلّة والفناجين، والبيت النجدي، والنمط السعدي.'
-                : 'A family of illustrations drawn from the campus and from Saudi culture — the library, the dallah and finjan, the Najdi house, and the sadu weave.'}
+                ? 'عائلة من الرسومات المستوحاة من حرم الجامعة والثقافة السعودية: مبنى المكتبة، والدلّة والفناجين، والبيت النجدي، والنمط السعدي.'
+                : 'A family of illustrations drawn from the campus and from Saudi culture: the library, the dallah and finjan, the Najdi house, and the sadu weave.'}
             </p>
             <div className="ssa-graphics">
               <figure className="ssa-figure">
                 <img src="/images/ssa-graphics-ucsd.png" alt={ar ? 'رسومات حرم جامعة كاليفورنيا سان دييغو' : 'UC San Diego campus graphics'} />
-                <figcaption>{ar ? 'حرم جامعة كاليفورنيا سان دييغو' : 'UC San Diego — campus'}</figcaption>
+                <figcaption>{ar ? 'حرم جامعة كاليفورنيا سان دييغو' : 'UC San Diego: campus'}</figcaption>
               </figure>
               <div className="ssa-slot">
-                <span>{ar ? 'الثقافة السعودية — قريبًا' : 'Saudi culture — coming soon'}</span>
+                <span>{ar ? 'الثقافة السعودية، قريبًا' : 'Saudi culture, coming soon'}</span>
                 <span className="ssa-slot-file latin">public/images/ssa-graphics-saudi.png</span>
               </div>
             </div>
@@ -216,8 +213,8 @@ function SSAUCSDProject() {
 
           <footer className="ssa-credit">
             {ar
-              ? 'النادي السعودي في جامعة كاليفورنيا سان دييغو — دليل الهوية البصرية'
-              : 'Saudi Student Association at UC San Diego — Visual Identity Guide'}
+              ? 'النادي السعودي في جامعة كاليفورنيا سان دييغو، دليل الهوية البصرية'
+              : 'Saudi Student Association at UC San Diego, Visual Identity Guide'}
           </footer>
         </article>
       </main>
@@ -256,8 +253,7 @@ function SSAUCSDProject() {
         .ssa-head .ssa-meta > div { align-items: center; text-align: center; }
 
         .ssa-eyebrow {
-          font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase;
-          color: var(--accent); margin: 0 0 14px;
+          font-size: 13px; letter-spacing:0; color: var(--accent); margin: 0 0 14px;
         }
         .ssa-title {
           font-size: clamp(32px, 6vw, 60px); font-weight: 600;
@@ -280,7 +276,7 @@ function SSAUCSDProject() {
         }
         .ssa-meta > div { display: flex; flex-direction: column; gap: 6px; }
         .ssa-meta .k {
-          font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted);
+          font-size:13px; letter-spacing:0; color: var(--muted);
         }
         .ssa-meta .v { font-size: 16px; color: var(--ink); }
         html[lang="ar"] .ssa-meta .k { letter-spacing: 0; text-transform: none; }
@@ -312,8 +308,7 @@ function SSAUCSDProject() {
         /* sections */
         .ssa-section { margin-block: clamp(56px, 9vw, 96px); }
         .ssa-h2 {
-          font-size: 14px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase;
-          color: var(--accent); margin: 0 0 26px;
+          font-size: 14px; font-weight: 600; letter-spacing:0; color: var(--accent); margin: 0 0 26px;
         }
         html[lang="ar"] .ssa-h2 { letter-spacing: 0; text-transform: none; font-size: 17px; }
 
@@ -328,7 +323,7 @@ function SSAUCSDProject() {
         }
         .ssa-bg img { width: 50%; height: auto; }
         .ssa-bg:hover { transform: translateY(-3px); }
-        .ssa-cap { margin: 10px 0 0; font-size: 12px; color: var(--muted); letter-spacing: 0.04em; }
+        .ssa-cap { margin: 10px 0 0; font-size: 12px; color: var(--muted); letter-spacing:0; }
 
         /* placeholder slot */
         .ssa-slot {
@@ -345,7 +340,7 @@ function SSAUCSDProject() {
         .ssa-colors { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
         .ssa-color .chip { height: clamp(120px, 18vw, 184px); border-radius: 14px; }
         .ssa-color .name { margin: 14px 0 2px; font-size: 15px; color: var(--ink); }
-        .ssa-color .hex { margin: 0; font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+        .ssa-color .hex { margin: 0; font-size: 13px; color: var(--muted); letter-spacing:0; }
 
         /* type */
         .ssa-type { display: grid; gap: 18px; }
@@ -353,7 +348,7 @@ function SSAUCSDProject() {
           border: 1px solid rgba(255,255,255,0.12); border-radius: 16px;
           padding: clamp(24px, 4vw, 44px); background: rgba(255,255,255,0.03);
         }
-        .ssa-type-label { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin: 0 0 18px; }
+        .ssa-type-label { font-size:13px; letter-spacing:0; color: var(--accent); margin: 0 0 18px; }
         .ssa-type-en { font-family: 'Mulish', var(--font); font-weight: 700; font-size: clamp(24px, 4.2vw, 42px); line-height: 1.18; margin: 0; }
         .ssa-type-en .light { font-weight: 300; }
         .ssa-type-ar { font-family: var(--font-ar); direction: rtl; font-size: clamp(26px, 4.6vw, 46px); line-height: 1.5; margin: 0; }
@@ -376,7 +371,7 @@ function SSAUCSDProject() {
         .ssa-credit {
           margin-top: clamp(64px, 10vw, 110px); padding-top: 26px;
           border-top: 1px solid rgba(255,255,255,0.12);
-          font-size: 13px; letter-spacing: 0.04em; color: var(--muted);
+          font-size: 13px; letter-spacing:0; color: var(--muted);
         }
 
         /* responsive */

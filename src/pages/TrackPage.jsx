@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import TopBar from '../components/TopBar';
+import DateField from '../components/DateField';
+import { navigate } from '../lib/router';
 import { useLanguage } from '../LanguageContext';
 
 /* Track page — two views (entry / status).
@@ -23,6 +24,21 @@ const NODE_OF = {
   under_review: 1, replied: 2, // contact
 };
 
+// Step keys in order (for the per-step comment log the admin can leave).
+const STEP_ORDER = {
+  feedback: ['received', 'under_consideration', 'approved', 'rejected', 'implemented'],
+  contact: ['received', 'under_review', 'replied'],
+};
+const STEP_LABELS = {
+  received: { en: 'Received', ar: 'تم الاستلام' },
+  under_consideration: { en: 'Under consideration', ar: 'قيد الدراسة' },
+  approved: { en: 'Approved', ar: 'معتمد' },
+  rejected: { en: 'Rejected', ar: 'مرفوض' },
+  implemented: { en: 'Implemented', ar: 'تم التنفيذ' },
+  under_review: { en: 'Under review', ar: 'قيد المراجعة' },
+  replied: { en: 'Replied', ar: 'تم الرد' },
+};
+
 // "fc00002" -> "F-C-00002" (prefix F/C, one letter, up to 5 digits).
 function fmtTicket(raw) {
   const s = String(raw).toUpperCase().replace(/[^A-Z0-9]/g, '');
@@ -42,6 +58,9 @@ function TrackPage() {
   const [result, setResult] = useState(null);
   const [err, setErr] = useState('');
   const [filled, setFilled] = useState(false);
+  const [wave, setWave] = useState(-1); // highest circle the left→right animation has reached
+  // Entry and status are two separate pages: /track (enter) and /track/status?id=… (view).
+  const [onStatusRoute, setOnStatusRoute] = useState(() => /\/track\/status\/?$/.test(window.location.pathname));
 
   const prefix = id.trim().toUpperCase()[0];
   const isContactTicket = prefix === 'C';
@@ -68,7 +87,11 @@ function TrackPage() {
       setResult(data);
       setState('done');
       try { sessionStorage.setItem('trk:' + t, v); } catch { /* ignore */ }
-      window.history.replaceState(null, '', `?id=${encodeURIComponent(t)}`); // id only; verifier stays local
+      // Go to the status page as a real route change (id only; verifier stays local).
+      // Skip if we're already there (e.g. a refresh/deep-link restore).
+      if (!/\/track\/status\/?$/.test(window.location.pathname)) {
+        navigate(`/${lang}/track/status?id=${encodeURIComponent(t)}`);
+      }
       setTimeout(() => setFilled(true), 90);
     } catch {
       setErr(ar ? 'تعذّر الاتصال بالخادم.' : 'Could not reach the server.');
@@ -76,23 +99,61 @@ function TrackPage() {
     }
   };
 
-  // Restore on refresh / deep-link: id from the URL, verifier from sessionStorage.
+  // Keep the view in sync with the URL (mount, back/forward, and our own navigate()).
+  // On the status route we restore id from the URL + verifier from sessionStorage and
+  // look it up; on the entry route we clear back to the form.
   useEffect(() => {
-    const p = new URLSearchParams(window.location.search).get('id');
-    if (!p) return;
-    const t = fmtTicket(p);
-    setId(t);
-    let v = '';
-    try { v = sessionStorage.getItem('trk:' + t) || ''; } catch { /* ignore */ }
-    if (v) { setVerifier(v); lookup(t, v); }
+    const sync = () => {
+      const status = /\/track\/status\/?$/.test(window.location.pathname);
+      setOnStatusRoute(status);
+      if (status) {
+        const p = new URLSearchParams(window.location.search).get('id');
+        const t = p ? fmtTicket(p) : '';
+        if (!t) return;
+        setId(t);
+        let v = '';
+        try { v = sessionStorage.getItem('trk:' + t) || ''; } catch { /* ignore */ }
+        // Only (re)look up when we don't already hold this ticket's result.
+        setResult((cur) => {
+          if (!(cur && cur.ticket === t) && v) { setVerifier(v); lookup(t, v); }
+          return cur;
+        });
+      } else {
+        // Back on the entry page — reset to a clean form.
+        setState('idle'); setResult(null); setErr(''); setId(''); setVerifier(''); setFilled(false);
+      }
+    };
+    sync();
+    window.addEventListener('popstate', sync);
+    return () => window.removeEventListener('popstate', sync);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const submit = (e) => { e.preventDefault(); lookup(id, verifier); };
-  const reset = () => {
-    setResult(null); setState('idle'); setErr(''); setId(''); setVerifier(''); setFilled(false);
-    window.history.replaceState(null, '', window.location.pathname);
+  // Reveal each check only once the connecting animation has reached that circle.
+  useEffect(() => {
+    if (!filled || !result) { setWave(-1); return undefined; }
+    const NODES = result.type === 'contact' ? CONTACT_NODES : FEEDBACK_NODES;
+    const cur = Math.min(NODE_OF[result.status] ?? 0, NODES.length - 1);
+    const timers = [];
+    for (let i = 0; i <= cur; i++) {
+      const ms = i === 0 ? 450 : ((i - 1) * 0.3 + 0.15 + 0.55) * 1000; // matches dot/segment delays
+      timers.push(setTimeout(() => setWave((w) => Math.max(w, i)), ms));
+    }
+    return () => timers.forEach(clearTimeout);
+  }, [filled, result]);
+
+  // Typing the ticket. If the prefix flips (F↔C), drop the old verifier so an
+  // email doesn't linger in the date field or vice-versa.
+  const onTicket = (e) => {
+    const next = fmtTicket(e.target.value);
+    if (id.trim().toUpperCase()[0] !== next.trim().toUpperCase()[0]) setVerifier('');
+    setId(next);
   };
+
+  const submit = (e) => { e.preventDefault(); lookup(id, verifier); };
+  // Track another request → go back to the entry page (a real route change; the
+  // popstate sync clears the form and App scrolls to the top).
+  const reset = () => { navigate(`/${lang}/track`); };
 
   const typeLabel = (ty) => ar ? (ty === 'contact' ? 'طلب تواصل' : 'ملاحظة') : (ty === 'contact' ? 'Contact request' : 'Feedback');
   const nodesFor = (ty) => (ty === 'contact' ? CONTACT_NODES : FEEDBACK_NODES);
@@ -104,11 +165,15 @@ function TrackPage() {
   };
   const fmtTime = (iso, tz) => {
     const d = new Date(iso);
-    if (isNaN(d)) return '—';
+    if (isNaN(d)) return '-';
     try {
       return new Intl.DateTimeFormat('en-GB', { timeZone: tz, year: 'numeric', month: 'short', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false }).format(d);
-    } catch { return '—'; }
+    } catch { return '-'; }
   };
+
+  // Positive states whose *current* node should read as a completed check (not a number).
+  const DONE_GLYPH = new Set(['approved', 'implemented', 'replied']);
+  const numGlyph = (n) => (ar ? String(n).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[+d]) : n);
 
   const renderTracker = () => {
     const isContact = result.type === 'contact';
@@ -129,7 +194,12 @@ function TrackPage() {
         {NODES.flatMap((n, i) => {
           const label = i === 2 && rejected ? (ar ? 'مرفوض' : 'Rejected') : (ar ? n.ar : n.en);
           const s = nodeState(i);
-          const glyph = s === 'reject' ? '✕' : (s === 'done' ? '✓' : i + 1);
+          // Check the current node too when the request landed on a positive final state (e.g. Approved).
+          const checkCurrent = s === 'current' && DONE_GLYPH.has(status);
+          const arrived = wave >= i; // the animation has reached this circle
+          const glyph = s === 'reject'
+            ? (arrived ? '✕' : numGlyph(i + 1))
+            : ((s === 'done' || checkCurrent) && arrived ? '✓' : numGlyph(i + 1));
           const cell = (
             <div className="trk__cell" key={`c${i}`}>
               <span className={'trk__dot ' + s} style={{ transitionDelay: `${i * 0.3}s` }}>{glyph}</span>
@@ -148,11 +218,10 @@ function TrackPage() {
     );
   };
 
-  const showStatus = state === 'done' && result && result.found;
+  const showStatus = onStatusRoute && state === 'done' && result && result.found;
 
   return (
     <>
-      <TopBar />
       <main id="main-content" tabIndex={-1}>
         <style>{`
           .trk{display:flex;align-items:center;margin:10px 0 3.2em;padding:6px 4px 0}
@@ -160,6 +229,7 @@ function TrackPage() {
           .trk__dot{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;
             border:2px solid var(--divider);background:var(--surface-1);color:var(--muted);font-weight:700;font-size:19px;
             transition:border-color .45s ease,color .45s ease,background .45s ease,box-shadow .45s ease}
+          html[dir=rtl] .trk__dot{font-family:"Mada","SF Grandezza Latin",sans-serif}
           .trk__dot.done,.trk__dot.current{border-color:#37d67a;color:#37d67a}
           .trk__dot.done{background:rgba(55,214,122,.18)}
           .trk__dot.current{box-shadow:0 0 0 5px rgba(55,214,122,.18)}
@@ -184,8 +254,22 @@ function TrackPage() {
           .trk__content{white-space:pre-wrap;word-break:break-word}
           .trk__reply{margin-top:20px;padding:16px 18px;border-radius:14px;background:rgba(55,214,122,.10);
             border:1px solid rgba(55,214,122,.35)}
-          .trk__reply h3{margin:0 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:#7fd6a3}
+          .trk__reply.reject{background:rgba(255,107,107,.10);border-color:rgba(255,107,107,.4)}
+          .trk__reply h3{margin:0 0 6px;font-size:13px;letter-spacing:0;color:#7fd6a3}
+          .trk__reply.reject h3{color:#ff9a9a}
           .trk__reply p{margin:0;color:var(--ink);white-space:pre-wrap;word-break:break-word;line-height:1.6}
+          .trk__log{margin-top:24px}
+          .trk__log-h{margin:0 0 12px;font-size:13px;letter-spacing:0;color:var(--muted)}
+          .trk__logitem{position:relative;padding:0 0 16px 22px;margin:0}
+          html[dir=rtl] .trk__logitem{padding:0 22px 16px 0}
+          .trk__logitem::before{content:"";position:absolute;inset-inline-start:4px;top:5px;width:10px;height:10px;
+            border-radius:50%;background:#37d67a;box-shadow:0 0 0 3px rgba(55,214,122,.18)}
+          .trk__logitem::after{content:"";position:absolute;inset-inline-start:8.5px;top:16px;bottom:0;width:1px;background:var(--divider)}
+          .trk__logitem:last-child::after{display:none}
+          .trk__logitem.reject::before{background:#ff6b6b;box-shadow:0 0 0 3px rgba(255,107,107,.18)}
+          .trk__logstep{display:block;font-size:13px;font-weight:600;color:var(--ink);margin-bottom:3px}
+          .trk__logitem.reject .trk__logstep{color:#ff8f8f}
+          .trk__logitem p{margin:0;color:var(--muted);white-space:pre-wrap;word-break:break-word;line-height:1.55;font-size:14px}
           @media (max-width:560px){
             .trk__dot{width:42px;height:42px;font-size:15px}
             .trk__label{font-size:10.5px;width:9ch}
@@ -210,18 +294,37 @@ function TrackPage() {
               {result.content && <div>{ar ? 'محتوى الطلب: ' : 'Request content: '}<b className="trk__content" dir="auto">{result.content}</b></div>}
               {result.submittedAt && (
                 <div>
-                  {ar ? 'وقت الطلب — ' : 'Request time — '}
-                  <b dir="ltr">NYC: {fmtTime(result.submittedAt, 'America/New_York')}</b>{' · '}
+                  {ar ? 'وقت الطلب، ' : 'Request time, '}
+                  <b dir="ltr">NYC: {fmtTime(result.submittedAt, 'America/New_York')}</b>{', '}
                   <b dir="ltr">Riyadh: {fmtTime(result.submittedAt, 'Asia/Riyadh')}</b>
                 </div>
               )}
             </dl>
             {result.reply && (
-              <div className="trk__reply">
-                <h3>{ar ? 'الرد' : 'Reply'}</h3>
+              <div className={'trk__reply' + (result.status === 'rejected' ? ' reject' : '')}>
+                <h3>{result.status === 'rejected' ? (ar ? 'سبب الرفض' : 'Reason for rejection') : (ar ? 'الرد' : 'Reply')}</h3>
                 <p dir="auto">{result.reply}</p>
               </div>
             )}
+            {(() => {
+              const notes = result.notes || {};
+              const order = STEP_ORDER[result.type] || STEP_ORDER.feedback;
+              const curIdx = order.indexOf(result.status);
+              // Only show comments for steps that have actually been reached.
+              const items = order.filter((s) => notes[s] && order.indexOf(s) <= (curIdx < 0 ? order.length : curIdx));
+              if (items.length === 0) return null;
+              return (
+                <div className="trk__log">
+                  <h3 className="trk__log-h">{ar ? 'تحديثات الطلب' : 'Updates'}</h3>
+                  {items.map((s) => (
+                    <div key={s} className={'trk__logitem' + (s === 'rejected' ? ' reject' : '')}>
+                      <span className="trk__logstep">{ar ? STEP_LABELS[s].ar : STEP_LABELS[s].en}</span>
+                      <p dir="auto">{notes[s]}</p>
+                    </div>
+                  ))}
+                </div>
+              );
+            })()}
             <button type="button" className="contact-btn" style={{ marginTop: 30 }} onClick={reset}>
               {ar ? 'تتبّع طلبًا آخر' : 'Track another request'}
             </button>
@@ -241,24 +344,24 @@ function TrackPage() {
                 <div className="contact-field">
                   <label htmlFor="track-id">{ar ? 'رقم التذكرة' : 'Ticket number'}</label>
                   <input
-                    id="track-id" value={id} onChange={(e) => setId(fmtTicket(e.target.value))}
+                    id="track-id" value={id} onChange={onTicket}
                     placeholder="C-K-04821" dir="ltr" autoComplete="off" spellCheck={false} inputMode="text"
                   />
                 </div>
-                <div className="contact-field">
-                  <label htmlFor="track-v">
-                    {isContactTicket ? (ar ? 'بريدك الإلكتروني' : 'Your email')
-                      : isFeedbackTicket ? (ar ? 'تاريخ الإرسال (بتوقيتك)' : 'Date you submitted (your local date)')
-                        : (ar ? 'التحقّق' : 'Verification')}
-                  </label>
-                  {isContactTicket ? (
-                    <input id="track-v" type="email" value={verifier} onChange={(e) => setVerifier(e.target.value)}
-                      placeholder="you@example.com" dir="ltr" autoComplete="off" />
-                  ) : (
-                    <input id="track-v" type="date" value={verifier} onChange={(e) => setVerifier(e.target.value)}
-                      dir="ltr" disabled={!isFeedbackTicket} />
-                  )}
-                </div>
+                {(isContactTicket || isFeedbackTicket) && (
+                  <div className="contact-field">
+                    <label htmlFor="track-v">
+                      {isContactTicket ? (ar ? 'بريدك الإلكتروني' : 'Your email')
+                        : (ar ? 'تاريخ الإرسال (بصيغة شهر/يوم/سنة)' : 'Date you submitted (MM/DD/YYYY)')}
+                    </label>
+                    {isContactTicket ? (
+                      <input id="track-v" type="email" value={verifier} onChange={(e) => setVerifier(e.target.value)}
+                        placeholder="you@example.com" dir="ltr" autoComplete="off" />
+                    ) : (
+                      <DateField id="track-v" ar={ar} value={verifier} onChange={setVerifier} />
+                    )}
+                  </div>
+                )}
                 <button className="contact-btn" type="submit" disabled={state === 'loading' || !id || !verifier}>
                   {state === 'loading' ? (ar ? 'جارٍ البحث…' : 'Checking…') : (ar ? 'تتبّع' : 'Track')}
                 </button>

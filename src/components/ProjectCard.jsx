@@ -1,9 +1,9 @@
 import { useLanguage } from '../LanguageContext';
 import { FILLER_IMAGE } from '../data/codingProjects';
 
-function ProjectCard({ year, type, title, description, tags, href, image, imageAlt, thumbClass, hideDescription }) {
+function ProjectCard({ year, type, title, description, tags, href, image, imageAlt, thumbClass, hideDescription, cta }) {
   const { lang } = useLanguage();
-  const readMore = lang === 'en' ? 'Read more →' : 'اقرأ المزيد ←';
+  const readMore = cta || (lang === 'en' ? 'Read the case study' : 'اقرأ دراسة الحالة');
 
   const src = image || FILLER_IMAGE;
   // The Haa placeholder is a full scene, not a mark — it needs the fill
@@ -22,11 +22,11 @@ function ProjectCard({ year, type, title, description, tags, href, image, imageA
       <div className={thumbClasses}>
         <img src={src} alt={imageAlt || title} />
       </div>
+      <h3>{title}</h3>
       <div className="meta">
         <span>{year}</span>
         <span>{type}</span>
       </div>
-      <h3>{title}</h3>
       {!hideDescription && <p>{description}</p>}
       <div className="tags">
         {tags.map((tag) => (

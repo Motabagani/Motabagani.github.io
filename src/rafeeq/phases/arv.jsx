@@ -1,12 +1,19 @@
 import { Icon, IC } from "../ui/Icon.jsx";
 import { Field, Pill } from "../ui/atoms.jsx";
-import { Combo } from "../ui/Combo.jsx";
+import {Combo, Select} from "../ui/Combo.jsx";
 import { DateField } from "../ui/DateField.jsx";
-import { SemesterFields, CourseList, RegDocs } from "./semesterFields.jsx";
+import { StageInfo, SemesterSetup, SafeerCourses, stageValidate, stageComplete } from "./semesterFields.jsx";
+import { START_DOCS_STEP } from "./startDocs.jsx";
 import { num, digitsOnly, toLatinDigits } from "../lib/num.js";
 import { makeRef } from "../lib/refs.js";
-import { semValidate } from "../data/semester.js";
-import { BANK_COUNTRIES } from "../data/bank.js";
+import { semConfirmValidate } from "../data/semester.js";
+import { BANK_COUNTRIES, bankFields, bankErrors, bankCountryOf } from "../data/bank.js";
+import { COUNTRY } from "../data/domain.js";
+
+/* The study country's key (US, UK…) from the student's record. */
+const countryKeyOf = (u) => (Object.entries(COUNTRY).find(([, c]) => u && u.country && c.en === u.country.en) || ["US"])[0];
+/* Bank details as entered; older files kept the name, routing and account flat. */
+const bankValues = (d) => d.bankInfo || { bank: d.bankName || "", aba: d.routing || "", acct: d.acct || "", iban: d.iban || "" };
 import { DOC_TYPES } from "../data/documents.js";
 
 export const P3_STEPS = [
@@ -34,17 +41,21 @@ export const P3_STEPS = [
   },
   {
     titleKey: "p3.s2.title", subKey: "p3.s2.sub",
-    validate: d => {
-      const e = []; if (!d.bankName) e.push("bankName");
-      const c = BANK_COUNTRIES.find(x => x.code === (d.bankCountry || "US"));
-      if (c.scheme === "US") { if (!/^\d{9}$/.test(d.routing || "")) e.push("routing"); if (!d.acct) e.push("acct"); }
-      else if (c.scheme === "IBAN") { if (!d.iban || d.iban.replace(/\s/g, "").length < 10) e.push("iban"); }
-      else { if (!d.acct) e.push("acct"); }
-      return e;
+    /* The details a transfer into the account's country needs (data/bank.js):
+       ABA + account type in the US, sort code + IBAN in the UK, institution +
+       transit in Canada, CNAPS in China, bank/branch codes in Singapore and
+       Japan, IBAN in Switzerland, France and Saudi Arabia, SWIFT/BIC abroad. */
+    validate: (d, ctx) => {
+      const cc = d.bankCountry || bankCountryOf(countryKeyOf(ctx && ctx.user));
+      return Object.keys(bankErrors(cc, bankValues(d))).map((k) => "bank_" + k);
     },
-    render: ({ t, lang, data, setData, errors }) => {
-      const cc = data.bankCountry || "US";
-      const scheme = BANK_COUNTRIES.find(x => x.code === cc).scheme;
+    errToast: "err.bank",
+    render: ({ t, lang, user, data, setData, errors }) => {
+      const cc = data.bankCountry || bankCountryOf(countryKeyOf(user));
+      const vals = bankValues(data);
+      const errs = bankErrors(cc, vals);
+      const setVal = (k, v) => setData({ ...data, bankCountry: cc, bankInfo: { ...vals, [k]: v } });
+      const fields = bankFields(cc);
       return (
         <>
           <Field label={t("p3.s2.country")}>
@@ -52,62 +63,64 @@ export const P3_STEPS = [
             <Combo value={cc} placeholder={t("p2.s1.country.ph")} emptyText={t("list.nomatch")}
               options={BANK_COUNTRIES.map(c => ({ v: c.code, label: lang === "ar" ? c.ar : c.en,
                 sub: lang === "ar" ? c.en : c.ar, hay: (c.en + " " + c.ar + " " + c.code).toLowerCase() }))}
-              onPick={code => setData({ ...data, bankCountry: code })} />
+              onPick={code => setData({ ...data, bankCountry: code, bankInfo: vals })} />
           </Field>
-          <Field label={t("p3.s2.bank")} required error={errors.includes("bankName")} hint={t("err.required")}>
-            <input value={data.bankName || ""} onChange={e => setData({ ...data, bankName: e.target.value })} placeholder={t("p3.s2.bank.ph")} />
-          </Field>
-          {scheme === "US" && (
-            <div className="rq-row2">
-              <Field label={t("p3.s2.routing")} required error={errors.includes("routing")} hint={t("err.required")}>
-                <input value={data.routing || ""} onChange={e => setData({ ...data, routing: digitsOnly(e.target.value, 9) })} placeholder={t("p3.s2.routing.ph")} inputMode="numeric" dir="ltr" style={{ textAlign: "start" }} />
-              </Field>
-              <Field label={t("p3.s2.acct")} required error={errors.includes("acct")} hint={t("err.required")}>
-                <input value={data.acct || ""} onChange={e => setData({ ...data, acct: toLatinDigits(e.target.value) })} dir="ltr" style={{ textAlign: "start" }} />
-              </Field>
-            </div>
-          )}
-          {scheme === "IBAN" && (
-            <Field label={t("p3.s2.iban")} required error={errors.includes("iban")} hint={t("err.required")}>
-              <input value={data.iban || ""} onChange={e => setData({ ...data, iban: toLatinDigits(e.target.value) })} placeholder="GB29 NWBK 6016 1331 9268 19" dir="ltr" style={{ textAlign: "start" }} />
-            </Field>
-          )}
-          {scheme === "OTHER" && (
-            <Field label={t("p3.s2.acct")} required error={errors.includes("acct")} hint={t("err.required")}>
-              <input value={data.acct || ""} onChange={e => setData({ ...data, acct: toLatinDigits(e.target.value) })} dir="ltr" style={{ textAlign: "start" }} />
-            </Field>
-          )}
+          <div className="rq-row2 rq-bankgrid">
+            {fields.map((f) => {
+              const bad = errors.includes("bank_" + f.k);
+              const ph = f.ph ? (typeof f.ph === "string" ? f.ph : f.ph[lang]) : undefined;
+              return (
+                <Field key={f.k} label={f.label[lang]} required error={bad}
+                  hint={bad && errs[f.k] === "format" ? (lang === "ar" ? "الصيغة غير صحيحة، راجع الرقم" : "That doesn't look right, check it") : t("err.required")}>
+                  {f.kind === "select" ? (
+                    <Select lang={lang} value={vals[f.k] || ""} invalid={bad} options={(f.opts || []).map((o) => ({ v: o.v, label: o[lang] }))}
+                      onChange={x => setVal(f.k, x)} />
+                  ) : (
+                    <input value={vals[f.k] || ""} placeholder={ph} inputMode={f.numeric ? "numeric" : undefined}
+                      dir={f.ltr ? "ltr" : undefined} style={f.ltr ? { textAlign: "start" } : undefined}
+                      onChange={e => setVal(f.k, f.numeric ? digitsOnly(e.target.value, 34) : e.target.value)} />
+                  )}
+                </Field>
+              );
+            })}
+          </div>
         </>
       );
     },
   },
   {
     titleKey: "p3.s3.title", subKey: "p3.s3.sub",
+    /* Stage data first, then the semester is confirmed, only then courses. */
     validate: d => {
-      const e = semValidate(d);
-      if (!(d.courses || []).length || (d.courses || []).some(c => !c.name)) e.push("courses");
+      const st = stageValidate(d);
+      if (st.length) return st;
+      const e = semConfirmValidate(d);
+      if (!e.length && (!(d.courses || []).length || (d.courses || []).some(c => !c.name || !c.code || !c.credits))) e.push("courses");
       return e;
     },
-    render: ({ t, lang, data, setData, errors, ctx }) => {
+    render: ({ t, lang, user, data, setData, errors, ctx }) => {
       return (
         <>
-          {data.inheritedFrom && (
-            <div className="rq-item" style={{ marginBlockEnd: 14 }}>
-              <Icon d={IC.check} size={18} />
-              <div className="ib2">
-                <div className="t">{t("p3.s3.inherited")}</div>
-                <div className="d">{t((data.courses || []).length ? "p3.s3.inherited.d" : "p3.s3.inherited.none")}</div>
-              </div>
-              <Pill tone="green">{ctx.semLabel}</Pill>
+          <StageInfo lang={lang} data={data} setData={setData} errors={errors} />
+          {!stageComplete(data.stage)
+            ? <p className="rq-stub-note">{lang === "ar" ? "أكمل بيانات المرحلة أولًا، ثم سجّل موادك." : "Complete the stage data first, then register your courses."}</p>
+            : <section className="rq-sem-card">
+            <div className="rq-sem-h">
+              <Icon d={IC.cal} size={17} />
+              <b>{lang === "ar" ? "تسجيل المواد" : "Course registration"}</b>
             </div>
-          )}
-          <SemesterFields t={t} lang={lang} data={data} setData={setData} errors={errors} />
-          <CourseList t={t} lang={lang} data={data} setData={setData} errors={errors} />
-          <RegDocs t={t} data={data} setData={setData} />
+            <SemesterSetup lang={lang} data={data} setData={setData} errors={errors} />
+            {data.semConfirmed && (
+              <div className="rq-sem-courses">
+                <SafeerCourses lang={lang} data={data} setData={setData} errors={errors} />
+              </div>
+            )}
+          </section>}
         </>
       );
     },
   },
+  START_DOCS_STEP,
   {
     titleKey: "p3.s4.title", subKey: "p3.s4.sub",
     /* Same rule as the academic phase: request now, issued only when the whole

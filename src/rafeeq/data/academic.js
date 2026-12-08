@@ -1,29 +1,29 @@
 import { num } from "../lib/num.js";
-import { MAJORS } from "./domain.js";
+import { COMMON_MAJORS as MAJORS } from "./domain.js";
 
 /* Simulated Ministry-of-Education academic history, degree-aware. */
 export const HS_TYPES = [
-  { k: "sci",  ar: "ثانوي علمي", en: "Secondary — Science track" },
-  { k: "lit",  ar: "ثانوي أدبي", en: "Secondary — Humanities track" },
+  { k: "sci",  ar: "ثانوي علمي", en: "Secondary: science track" },
+  { k: "lit",  ar: "ثانوي أدبي", en: "Secondary: humanities track" },
   { k: "us",   ar: "ثانوي أمريكي", en: "American high school diploma" },
   { k: "uk",   ar: "ثانوي بريطاني", en: "British curriculum (IGCSE / A-Level)" },
   { k: "out",  ar: "مدرسة خارج المملكة", en: "School outside the Kingdom" },
 ];
 export const MOE_HS = [
-  { ar: "ثانوية الملك فهد — الرياض", en: "King Fahd Secondary School — Riyadh" },
-  { ar: "ثانوية الأمير سلطان — جدة", en: "Prince Sultan Secondary School — Jeddah" },
-  { ar: "مدارس الرياض — الرياض", en: "Riyadh Schools — Riyadh" },
-  { ar: "ثانوية الملك عبدالعزيز — الدمام", en: "King Abdulaziz Secondary School — Dammam" },
-  { ar: "مدارس المنارات — جدة", en: "Al-Manarat Schools — Jeddah" },
+  { ar: "ثانوية الملك فهد، الرياض", en: "King Fahd Secondary School, Riyadh" },
+  { ar: "ثانوية الأمير سلطان، جدة", en: "Prince Sultan Secondary School, Jeddah" },
+  { ar: "مدارس الرياض، الرياض", en: "Riyadh Schools, Riyadh" },
+  { ar: "ثانوية الملك عبدالعزيز، الدمام", en: "King Abdulaziz Secondary School, Dammam" },
+  { ar: "مدارس المنارات، جدة", en: "Al-Manarat Schools, Jeddah" },
 ];
 /* Schools on file when the record is for a school outside the Kingdom. */
 export const MOE_HS_INTL = [
-  { school: { ar: "المدرسة السعودية — واشنطن", en: "Saudi Academy — Washington" }, country: "United States" },
-  { school: { ar: "مدرسة الملك فهد — لندن", en: "King Fahad Academy — London" }, country: "United Kingdom" },
-  { school: { ar: "المدرسة السعودية — القاهرة", en: "Saudi School — Cairo" }, country: "Egypt" },
-  { school: { ar: "المدرسة السعودية — عمّان", en: "Saudi School — Amman" }, country: "Jordan" },
-  { school: { ar: "المدرسة السعودية — دبي", en: "Saudi School — Dubai" }, country: "United Arab Emirates" },
-  { school: { ar: "أكاديمية الرياض الدولية — تورنتو", en: "International Academy — Toronto" }, country: "Canada" },
+  { school: { ar: "المدرسة السعودية، واشنطن", en: "Saudi Academy, Washington" }, country: "United States" },
+  { school: { ar: "مدرسة الملك فهد، لندن", en: "King Fahad Academy, London" }, country: "United Kingdom" },
+  { school: { ar: "المدرسة السعودية، القاهرة", en: "Saudi School, Cairo" }, country: "Egypt" },
+  { school: { ar: "المدرسة السعودية، عمّان", en: "Saudi School, Amman" }, country: "Jordan" },
+  { school: { ar: "المدرسة السعودية، دبي", en: "Saudi School, Dubai" }, country: "United Arab Emirates" },
+  { school: { ar: "أكاديمية الرياض الدولية، تورنتو", en: "International Academy, Toronto" }, country: "Canada" },
 ];
 export const SAUDI_UNIS = [
   { ar: "جامعة الملك سعود", en: "King Saud University" },
@@ -82,3 +82,9 @@ export function moeHistory(levels) {
   _moeCache[key] = rec;
   return rec;
 }
+
+/* Labels for the academic stage data the student enters at start-study. */
+export const STAGE_LABELS = {
+  system: { semester: { ar: "فصول دراسية", en: "Semesters" }, trimester: { ar: "ثلاثي", en: "Trimesters" }, quarter: { ar: "ربعي", en: "Quarters" }, annual: { ar: "نظام سنوي", en: "Annual" } },
+  program: { courses: { ar: "مواد فقط", en: "Coursework only" }, research: { ar: "بحث فقط", en: "Research only" }, mixed: { ar: "مواد وبحث", en: "Coursework and research" } },
+};

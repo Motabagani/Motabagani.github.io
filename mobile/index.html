@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+    <!-- viewport-fit=cover lets the app paint under the notch / home indicator;
+         the app reads env(safe-area-inset-*) to pad its chrome. -->
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no"
+    />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Rafeeq — a companion for the scholarship journey." />
+    <title>Rafeeq</title>
+    <style>
+      /* The standalone bundle imports the portfolio's App.css (for the shared Haa
+         styles), which also sets a purple body background. Override it so the only
+         thing ever visible behind Rafeeq (e.g. on iOS overscroll) is Rafeeq's own
+         dark tone, and disable rubber-band scrolling so it stays put. */
+      html, body { margin: 0; background: #0f2a20 !important; overscroll-behavior: none; }
+      body { -webkit-text-size-adjust: 100%; }
+      #root { min-height: 100dvh; }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/rafeeq-main.jsx"></script>
+  </body>
+</html>

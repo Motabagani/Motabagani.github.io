@@ -1,4 +1,3 @@
-import TopBar from '../components/TopBar';
 import { useLanguage } from '../LanguageContext';
 
 /* FAQ — expandable questions using native <details>/<summary> for built-in
@@ -8,8 +7,8 @@ const FAQS = [
   {
     q: { en: 'Who are you?', ar: 'من أنت؟' },
     a: {
-      en: 'I’m Hashim Motabagani — an NYU student building software, economic models, and visual identities between Riyadh and New York.',
-      ar: 'أنا هاشم مطبقاني — طالب في جامعة نيويورك، أبني البرمجيات والنماذج الاقتصادية والهويات البصرية بين الرياض ونيويورك.',
+      en: 'I’m Hashim Motabagani, an NYU student building software, economic models, and visual identities between Riyadh and New York.',
+      ar: 'أنا هاشم مطبقاني، طالب في جامعة نيويورك، أبني البرمجيات والنماذج الاقتصادية والهويات البصرية بين الرياض ونيويورك.',
     },
   },
   {
@@ -22,15 +21,15 @@ const FAQS = [
   {
     q: { en: 'What are you studying, and where?', ar: 'ماذا تدرس، وأين؟' },
     a: {
-      en: 'I study at New York University, after transferring in from Penn State — focused on economics and computer science.',
+      en: 'I study at New York University, after transferring in from Penn State, focused on economics and computer science.',
       ar: 'أدرس في جامعة نيويورك بعد انتقالي إليها من جامعة ولاية بنسلفانيا، مع تركيز على الاقتصاد وعلوم الحاسب.',
     },
   },
   {
     q: { en: 'What is Rafeeq?', ar: 'ما هو رفيق؟' },
     a: {
-      en: 'Rafeeq is a prototype I built — a scholarship-journey simulator that walks a student through the phases of a study-abroad scholarship.',
-      ar: 'رفيق نموذج أوّلي بنيته — محاكٍ لرحلة الابتعاث يمرّ بالطالب عبر مراحل منحة الدراسة في الخارج.',
+      en: 'Rafeeq is a prototype I built, a scholarship-journey experience that walks a student through the phases of a study-abroad scholarship.',
+      ar: 'رفيق نموذج أوّلي بنيته، تجربة لرحلة الابتعاث تمرّ بالطالب عبر مراحل منحة الدراسة في الخارج.',
     },
     link: { to: 'coding', label: { en: 'See it in Coding', ar: 'شاهده في قسم البرمجة' } },
   },
@@ -44,8 +43,8 @@ const FAQS = [
   {
     q: { en: 'Are you open to opportunities?', ar: 'هل أنت منفتح على الفرص؟' },
     a: {
-      en: 'Yes — I’m open to internships and collaborations. The best way to reach me is the contact page or email.',
-      ar: 'نعم — أنا منفتح على التدريب والتعاون. أفضل طريقة للتواصل هي صفحة التواصل أو البريد الإلكتروني.',
+      en: 'Yes, I’m open to internships and collaborations. The best way to reach me is the contact page or email.',
+      ar: 'نعم، أنا منفتح على التدريب والتعاون. أفضل طريقة للتواصل هي صفحة التواصل أو البريد الإلكتروني.',
     },
     link: { to: 'contact', label: { en: 'Get in touch', ar: 'تواصل معي' } },
   },
@@ -60,8 +59,8 @@ const FAQS = [
   {
     q: { en: 'What’s the “hala” on the homepage?', ar: 'ما قصة «هلا» في الصفحة الرئيسية؟' },
     a: {
-      en: '“Hala” (هلا) is a warm Saudi greeting. It opens the site as a hello — and doubles as the site’s mascot, Haa.',
-      ar: '«هلا» تحية سعودية دافئة. تفتتح الموقع كترحيب — وهي أيضاً شخصية الموقع، هاء.',
+      en: '“Hala” (هلا) is a warm Saudi greeting. It opens the site as a hello, and doubles as the site’s mascot, Haa.',
+      ar: '«هلا» تحية سعودية دافئة. تفتتح الموقع كترحيب، وهي أيضاً شخصية الموقع، هاء.',
     },
   },
   {
@@ -81,7 +80,6 @@ function FaqPage() {
 
   return (
     <>
-      <TopBar />
       <main id="main-content" tabIndex={-1}>
         <div className="breadcrumb">
           <a href={`/${lang}`}>{ar ? 'الرئيسية' : 'Home'}</a>
@@ -110,13 +108,13 @@ function FaqPage() {
                 {f.link && (
                   <a className="faq__link" href={`/${lang}/${f.link.to}`}>
                     {ar ? f.link.label.ar : f.link.label.en}
-                    <span aria-hidden="true"> {ar ? '←' : '→'}</span>
+                    
                   </a>
                 )}
                 {f.ext && (
                   <a className="faq__link" href={f.ext.href} target="_blank" rel="noreferrer">
                     {ar ? f.ext.label.ar : f.ext.label.en}
-                    <span aria-hidden="true"> ↗</span>
+                    
                   </a>
                 )}
               </div>

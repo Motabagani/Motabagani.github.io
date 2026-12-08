@@ -7,7 +7,7 @@ export const privacyPolicy = {
   en: {
     effective: 'Effective date: September 8, 2026',
     intro:
-      'This Privacy Policy explains how Hashim Motabagani (“I,” “me,” or the “Site Operator”) handles information in connection with the personal portfolio available at https://www.motabagani.com, including its English and Arabic pages, contact and feedback features, interactive demonstrations, games, and the Rafeeq scholarship-journey simulator (collectively, the “Site”).',
+      'This Privacy Policy explains how Hashim Motabagani (“I,” “me,” or the “Site Operator”) handles information in connection with the personal portfolio available at https://www.motabagani.com, including its English and Arabic pages, contact and feedback features, interactive demonstrations, games, and the Rafeeq scholarship-journey experience (collectively, the “Site”).',
     sections: [
       { h: '1. Scope', blocks: [
         { t: 'p', c: 'This Policy applies only to this Site and its features. It does not govern external websites, services, or platforms linked from the Site, including GitHub, LinkedIn, New York University, or other third parties.' },
@@ -23,7 +23,7 @@ export const privacyPolicy = {
         { t: 'p', c: 'Feedback may be used to identify problems, improve the Site, and evaluate its design and content.' },
         { t: 'sub', c: 'Rafeeq demo entries' },
         { t: 'p', c: 'Rafeeq may ask you to enter or select simulated information such as:' },
-        { t: 'ul', c: ['A demonstration identity number and password;', 'Scholarship and academic information;', 'Course and term information;', 'Travel dates;', 'Dependent information;', 'Uploaded demonstration documents; and', 'Simulated requests, approvals, references, and generated files.'] },
+        { t: 'ul', c: ['A name and a university of your choice (the rest of the file is generated at random);', 'Scholarship and academic information;', 'Course and term information;', 'Travel dates;', 'Dependent information;', 'Uploaded demonstration documents; and', 'Simulated requests, approvals, references, and generated files.'] },
         { t: 'p', c: 'Rafeeq is a demonstration. Do not enter real identity numbers, passwords, passport information, financial information, immigration documents, educational records, or other sensitive personal data. Use only fictional or non-sensitive demonstration information.' },
       ] },
       { h: '3. Information Stored in Your Browser', blocks: [
@@ -43,7 +43,7 @@ export const privacyPolicy = {
         { t: 'p', c: 'The Site is hosted on [Cloudflare](https://www.cloudflare.com/privacypolicy/), which serves the pages from its global network and runs the Site’s backend (a Cloudflare Worker) and its database (Cloudflare D1). Contact messages and feedback you submit are stored in that database.' },
         { t: 'sub', c: 'What is stored with a submission' },
         { t: 'p', c: 'When you submit a contact message or feedback, the following is saved in the database:' },
-        { t: 'ul', c: ['The name, email, and message text you provided (email is optional for feedback);', 'The page you submitted from and its language;', 'Your browser’s user-agent string;', 'The date and time of the submission; and', 'A salted, one-way SHA-256 hash of your IP address — not your IP address itself.'] },
+        { t: 'ul', c: ['The name, email, and message text you provided (email is optional for feedback);', 'The page you submitted from and its language;', 'Your browser’s user-agent string;', 'The date and time of the submission; and', 'A salted, one-way SHA-256 hash of your IP address, not your IP address itself.'] },
         { t: 'p', c: 'The IP hash lets the Site limit how many submissions come from one source per hour (to prevent spam and abuse) without retaining your actual IP address. A short-lived record of failed administrative sign-in attempts (also keyed to a hashed IP) is kept only to slow brute-force attempts and is cleared automatically.' },
         { t: 'sub', c: 'Information processed by Cloudflare' },
         { t: 'p', c: 'To deliver and protect the Site, Cloudflare automatically processes technical information such as your IP address, browser and device type, requested pages, date and time of access, and security or diagnostic signals. This processing is governed by Cloudflare’s own policies; the Site Operator does not control Cloudflare’s independent logging or retention.' },
@@ -106,7 +106,7 @@ export const privacyPolicy = {
   ar: {
     effective: 'تاريخ السريان: ٨ سبتمبر ٢٠٢٦',
     intro:
-      'توضح سياسة الخصوصية هذه كيفية تعامل هاشم مطبقاني («أنا» أو «مشغّل الموقع») مع المعلومات المرتبطة بمعرض الأعمال الشخصي المتاح على https://www.motabagani.com، بما في ذلك الصفحات العربية والإنجليزية، ووسائل التواصل وإرسال الملاحظات، والتجارب التفاعلية، والألعاب، ومحاكي رحلة الابتعاث «رفيق» (ويُشار إليها مجتمعةً بـ«الموقع»).',
+      'توضح سياسة الخصوصية هذه كيفية تعامل هاشم مطبقاني («أنا» أو «مشغّل الموقع») مع المعلومات المرتبطة بمعرض الأعمال الشخصي المتاح على https://www.motabagani.com، بما في ذلك الصفحات العربية والإنجليزية، ووسائل التواصل وإرسال الملاحظات، والتجارب التفاعلية، والألعاب، وتجربة رحلة الابتعاث «رفيق» (ويُشار إليها مجتمعةً بـ«الموقع»).',
     sections: [
       { h: '١. نطاق السياسة', blocks: [
         { t: 'p', c: 'تنطبق هذه السياسة على هذا الموقع وميزاته فقط. ولا تنطبق على المواقع أو الخدمات أو المنصات الخارجية المرتبطة به، بما فيها GitHub وLinkedIn وجامعة نيويورك وأي جهات خارجية أخرى.' },
@@ -122,7 +122,7 @@ export const privacyPolicy = {
         { t: 'p', c: 'قد تُستخدم الملاحظات لاكتشاف المشكلات وتحسين الموقع وتقييم تصميمه ومحتواه.' },
         { t: 'sub', c: 'البيانات المدخلة في عرض «رفيق»' },
         { t: 'p', c: 'قد يطلب «رفيق» إدخال أو اختيار معلومات تجريبية، مثل:' },
-        { t: 'ul', c: ['رقم هوية وكلمة مرور تجريبيين؛', 'معلومات الابتعاث والدراسة؛', 'المواد والفصول الدراسية؛', 'تواريخ السفر؛', 'معلومات المرافقين؛', 'مستندات تجريبية مرفوعة؛', 'طلبات وموافقات وأرقام مرجعية وملفات مولّدة لأغراض المحاكاة.'] },
+        { t: 'ul', c: ['اسم وجامعة تختارهما (وبقية الملف تُولَّد عشوائيًا)؛', 'معلومات الابتعاث والدراسة؛', 'المواد والفصول الدراسية؛', 'تواريخ السفر؛', 'معلومات المرافقين؛', 'مستندات تجريبية مرفوعة؛', 'طلبات وموافقات وأرقام مرجعية وملفات مولّدة لأغراض المحاكاة.'] },
         { t: 'p', c: '«رفيق» تجربة توضيحية. لا تُدخل أرقام هوية أو كلمات مرور أو معلومات جواز أو معلومات مالية أو مستندات هجرة أو سجلات دراسية أو غيرها من البيانات الشخصية الحساسة الحقيقية. استخدم معلومات خيالية أو تجريبية غير حساسة فقط.' },
       ] },
       { h: '٣. المعلومات المخزنة في متصفحك', blocks: [
@@ -142,7 +142,7 @@ export const privacyPolicy = {
         { t: 'p', c: 'يُستضاف الموقع على [Cloudflare](https://www.cloudflare.com/privacypolicy/)، التي تقدّم الصفحات عبر شبكتها العالمية وتشغّل الواجهة الخلفية للموقع (Cloudflare Worker) وقاعدة بياناته (Cloudflare D1). وتُخزَّن رسائل التواصل والملاحظات التي ترسلها في تلك القاعدة.' },
         { t: 'sub', c: 'ما الذي يُخزَّن مع كل إرسال' },
         { t: 'p', c: 'عند إرسال رسالة تواصل أو ملاحظة، يُحفظ ما يلي في قاعدة البيانات:' },
-        { t: 'ul', c: ['الاسم والبريد الإلكتروني ونص الرسالة الذي قدمته (البريد اختياري للملاحظات)؛', 'الصفحة التي أرسلت منها ولغتها؛', 'سلسلة معرّف متصفحك (user-agent)؛', 'تاريخ ووقت الإرسال؛', 'بصمة SHA-256 أحادية الاتجاه ومملّحة لعنوان IP الخاص بك — وليس عنوان IP نفسه.'] },
+        { t: 'ul', c: ['الاسم والبريد الإلكتروني ونص الرسالة الذي قدمته (البريد اختياري للملاحظات)؛', 'الصفحة التي أرسلت منها ولغتها؛', 'سلسلة معرّف متصفحك (user-agent)؛', 'تاريخ ووقت الإرسال؛', 'بصمة SHA-256 أحادية الاتجاه ومملّحة لعنوان IP الخاص بك، وليس عنوان IP نفسه.'] },
         { t: 'p', c: 'تتيح بصمة الـIP للموقع تحديد عدد الرسائل الواردة من مصدر واحد في الساعة (لمنع البريد المزعج وإساءة الاستخدام) دون الاحتفاظ بعنوان IP الفعلي. كما يُحتفظ بسجل قصير الأمد لمحاولات تسجيل الدخول الإدارية الفاشلة (مرتبط أيضًا ببصمة IP) فقط لإبطاء محاولات التخمين، ويُمسح تلقائيًا.' },
         { t: 'sub', c: 'المعلومات التي تعالجها Cloudflare' },
         { t: 'p', c: 'لتقديم الموقع وحمايته، تعالج Cloudflare تلقائيًا معلومات تقنية مثل عنوان IP ونوع المتصفح والجهاز والصفحات المطلوبة وتاريخ ووقت الزيارة وإشارات الأمان والتشخيص. وتخضع هذه المعالجة لسياسات Cloudflare الخاصة، ولا يتحكم مشغّل الموقع في تسجيلها أو مدد احتفاظها المستقلة.' },

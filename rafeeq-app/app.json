@@ -1,0 +1,55 @@
+{
+  "expo": {
+    "name": "Rafeeq",
+    "slug": "rafeeq-app",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/rafeeq-icon.png",
+    "scheme": "rafeeqapp",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "bundleIdentifier": "com.motabagani.rafeeq",
+      "appleTeamId": "MLR4DF5MK9",
+      "buildNumber": "3",
+      "supportsTablet": false,
+      "icon": "./assets/images/rafeeq-icon.png",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#E6F4FE",
+        "foregroundImage": "./assets/images/android-icon-foreground.png",
+        "backgroundImage": "./assets/images/android-icon-background.png",
+        "monochromeImage": "./assets/images/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "package": "com.motabagani.rafeeq"
+    },
+    "web": {
+      "output": "single",
+      "favicon": "./assets/images/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#0F2A20",
+          "image": "./assets/images/rafeeq-launch-byline.png",
+          "imageWidth": 260
+        }
+      ],
+      "@react-native-community/datetimepicker",
+      "./plugins/withNoScriptSandbox.js",
+      "./plugins/withPodsDeploymentTarget.js",
+      "./plugins/withQuietPods.js"
+    ],
+    "experiments": {
+      "typedRoutes": true,
+      "reactCompiler": true,
+      "baseUrl": "/rafeeq-app"
+    }
+  }
+}

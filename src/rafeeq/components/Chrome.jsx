@@ -11,12 +11,17 @@ import { Loading } from '../ui/RafeeqDraw.jsx';
 import { BRAND, CSS } from '../styles/index.js';
 import { Drawer } from '../screens/Drawer.jsx';
 import { DocumentModal } from '../screens/Files.jsx';
+import { ExternalLinkGuard } from './ExternalLinkGuard.jsx';
+import { HaaFeedback } from './HaaFeedback.jsx';
+import { num } from '../lib/num.js';
+import { threadUnread } from '../lib/portal.js';
 import { useRafeeq } from '../RafeeqContext.jsx';
 
 export default function Chrome({ bare = false, children }) {
   const {
-    t, lang, setLang, theme, setTheme, user, signedIn,
-    signOut, resetDemo, toastMsg, confetti, openDoc, setOpenDoc, busy,
+    t, lang, setLang, theme, themePick, setTheme, user, signedIn,
+    signOut, resetDemo, skipOnboarding, allDone, toastMsg, confetti, openDoc, setOpenDoc, busy,
+    unread, requests, drafts, docs, threads,
   } = useRafeeq();
   const [drawer, setDrawer] = useState(false);
   const [menu, setMenu] = useState(false);
@@ -60,6 +65,12 @@ export default function Chrome({ bare = false, children }) {
               </div>
             )}
           </div>
+          {/* The inbox is the one place that tells you something needs you. */}
+          <button type="button" className="rq-burger rp-bell" onClick={() => go('inbox')}
+            aria-label={(lang === 'ar' ? 'صندوق الوارد' : 'Inbox') + (unread ? ` (${unread})` : '')}>
+            <Icon d={IC.inbox} />
+            {unread > 0 && <span className="rp-dot" aria-hidden="true">{num(unread, lang)}</span>}
+          </button>
           <button type="button" className="rq-burger" onClick={() => setDrawer(true)} aria-label={t('chrome.menu')}>
             <Icon d={IC.menu} />
           </button>
@@ -72,12 +83,16 @@ export default function Chrome({ bare = false, children }) {
 
       {drawer && (
         <Drawer
-          t={t} lang={lang} setLang={setLang} theme={theme} setTheme={setTheme}
+          t={t} lang={lang} setLang={setLang} theme={theme} themePick={themePick} setTheme={setTheme}
           onClose={() => setDrawer(false)}
-          onHome={() => { go(''); setDrawer(false); }}
-          onFiles={() => { go('files'); setDrawer(false); }}
-          onRequests={() => { go('requests'); setDrawer(false); }}
+          go={go}
+          unread={unread}
+          openReqs={(requests || []).filter((r) => r.status === 'review').length}
+          draftCount={(drafts || []).length}
+          docCount={(docs || []).filter((d) => !d.void && !d.pending).length}
+          newReplies={(threads || []).filter(threadUnread).length}
           onReset={() => { resetDemo(); setDrawer(false); }}
+          onSkip={allDone ? null : () => { setDrawer(false); skipOnboarding(); }}
         />
       )}
 
@@ -91,15 +106,26 @@ export default function Chrome({ bare = false, children }) {
       {openDoc && <DocumentModal t={t} lang={lang} doc={openDoc} user={user} onClose={() => setOpenDoc(null)} />}
       {confetti && <Confetti />}
 
-      <a className="rq-return" href={`/${lang}`} onClick={signOut}
-        aria-label={lang === 'ar' ? 'العودة لباقي الأعمال' : 'Return to portfolio'}>
-        <img src={BRAND.returnMark} alt="" />
-        <span className="rq-return-txt">
-          {lang === 'ar' ? 'العودة لباقي الأعمال' : 'Return to portfolio'}
-        </span>
-      </a>
+      {/* "Return to portfolio" only makes sense inside the portfolio site; the
+          standalone mobile app has nowhere to return to, so it is hidden there. */}
+      {!window.__RAFEEQ_STANDALONE__ && (
+        <a className="rq-return" href={`/${lang}`} onClick={signOut}
+          aria-label={lang === 'ar' ? 'العودة لباقي الأعمال' : 'Return to portfolio'}>
+          <img src={BRAND.returnMark} alt="" />
+          <span className="rq-return-txt">
+            {lang === 'ar' ? 'العودة لباقي الأعمال' : 'Return to portfolio'}
+          </span>
+        </a>
+      )}
 
-      <div className={'rq-toast' + (toastMsg ? ' show' : '')} role="status">{toastMsg}</div>
+      <div className={'rq-toast' + (toastMsg ? ' show' : '')} role="status">
+        <span className="rq-toast-dot" aria-hidden="true" />
+        <span>{toastMsg}</span>
+      </div>
+
+      <ExternalLinkGuard />
+      {/* Haa rides along in the signed-in app, carrying feedback to the same inbox. */}
+      {!bare && <HaaFeedback />}
     </div>
   );
 }

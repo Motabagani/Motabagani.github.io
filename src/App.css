@@ -101,7 +101,7 @@
   --bg: #20103d;
   --ink: #f0ebe0;
   --muted: #9088a8;
-  --accent: #f5a05c;
+  --accent: #c9b4ff;
   --surface-1: rgba(255, 255, 255, 0.04);
   --surface-2: rgba(255, 255, 255, 0.07);
   --surface-3: rgba(255, 255, 255, 0.12);
@@ -116,6 +116,10 @@
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
+/* Full-bleed bands use 100vw, which is wider than the page when a scrollbar
+   is showing. `clip` (not `hidden`) stops the sideways scroll without turning
+   the page into a scroll container, so sticky elements keep working. */
+html, body { overflow-x: clip; }
 
 body {
   background: var(--bg);
@@ -185,7 +189,7 @@ body::before {
   transform: translate(-50%, -50%);
   width: 90vw;
   max-width: 1400px;
-  height: 90vh;
+  height: 90dvh;
   background-image: url('./assets/naqsh.png');
   background-repeat: no-repeat;
   background-position: center;
@@ -202,6 +206,22 @@ body::before {
   z-index: 1;
 }
 
+/* Page intro. TopBar is persistent (App.jsx), and each navigation remounts the
+   page body keyed by route, so this plays once on entry to every page. Opacity
+   plus a small rise that ENDS at transform:none (backwards fill only, nothing
+   held forwards) so it never becomes a containing block that traps a fixed
+   overlay such as the photo lightbox. Home opts out with .no-page-intro: the
+   hala hero is its own opening. Motion-sensitive visitors get no animation. */
+@media (prefers-reduced-motion: no-preference) {
+  main#main-content:not(.no-page-intro) {
+    animation: page-intro 340ms cubic-bezier(0.22, 0.65, 0.3, 1) backwards;
+  }
+}
+@keyframes page-intro {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: none; }
+}
+
 .topbar {
  position: sticky;
   top: 0;
@@ -211,7 +231,7 @@ body::before {
   align-items: center;
   padding: 24px 40px;
   font-size: 13px;
-  letter-spacing: 0.04em;
+  letter-spacing: 0;
   background: transparent;
   transition: background 0.35s ease;
 }
@@ -274,7 +294,7 @@ body::before {
   color: var(--ink);
   font-family: var(--font);
   font-size: 12px;
-  letter-spacing: 0.08em;
+  letter-spacing: 0;
   padding: 8px 16px;
   border-radius: var(--r-pill);
   cursor: pointer;
@@ -335,7 +355,7 @@ body::before {
   left: auto;
   width: 420px;
   max-width: 85vw;
-  height: 100vh;
+  height: 100dvh;
   height: 100dvh;
   background: linear-gradient(160deg, #2a1652 0%, #1b0f38 100%);
   border-left: 1px solid rgba(255, 255, 255, 0.10);
@@ -361,6 +381,10 @@ body::before {
   transform: translateX(0);
   pointer-events: auto;
 }
+
+/* During a language flip the drawer's anchor side swaps; skip the slide
+   transition for that one moment so the hidden drawer doesn't sweep across. */
+.topbar nav.no-dir-anim { transition: none; }
 
 /* Logo lockup at the top of the drawer */
 .topbar nav .nav-mark {
@@ -407,9 +431,8 @@ html[dir="rtl"] .topbar nav.is-open {
 .hero { padding: 120px 0 100px; }
 
 .hero .eyebrow {
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 0.18em;
+  font-size: 13px;
+  letter-spacing: 0;
   color: var(--muted);
   margin-bottom: 40px;
   display: inline-flex;
@@ -458,13 +481,9 @@ html[dir="rtl"] .topbar nav.is-open {
   letter-spacing: -0.02em;
 }
 .section-head .num {
-  font-size: 12px;
-  text-transform: uppercase;
+  font-size: 13px;
   color: var(--muted);
-  letter-spacing: 0.15em;
-  padding: 6px 14px;
-  background: var(--surface-1);
-  border-radius: var(--r-pill);
+  letter-spacing: 0;
 }
 
 .projects {
@@ -514,9 +533,8 @@ html[dir="rtl"] .topbar nav.is-open {
 .project:hover { background: var(--surface-2); }
 
 .project .meta {
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
+  font-size: 12px;
+  letter-spacing: 0;
   color: var(--muted);
   margin-bottom: 20px;
   display: flex;
@@ -539,12 +557,11 @@ html[dir="rtl"] .topbar nav.is-open {
 
 /* Push the tags + "Read more" to the bottom as a group so the thumbnail, meta
    and title sit at the top and the card content is evenly distributed. */
-.project .tags { display: flex; gap: 8px; flex-wrap: wrap; font-size: 11px; margin-top: auto; }
+.project .tags { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12.5px; margin-top: auto; }
 .project .tags span {
-  padding: 6px 12px;
-  background: var(--surface-3);
-  border-radius: var(--r-pill);
-  color: var(--ink);
+  padding: 0;
+  background: transparent;
+  color: var(--muted);
 }
 
 /* "Read more →" is pinned to the bottom of the card (cards are equal height in
@@ -553,7 +570,7 @@ html[dir="rtl"] .topbar nav.is-open {
 .project .arrow {
   margin-top: 16px;
   font-size: 13px;
-  letter-spacing: 0.04em;
+  letter-spacing: 0;
   color: var(--accent);
 }
 
@@ -575,7 +592,7 @@ html[dir="rtl"] .topbar nav.is-open {
 
 .writing-list .date { font-size: 12px; color: var(--muted); }
 .writing-list h4 { font-size: 20px; font-weight: 400; }
-.writing-list .read { font-size: 11px; text-transform: uppercase; color: var(--muted); }
+.writing-list .read { font-size: 13px;color: var(--muted); }
 
 .about-grid {
   display: grid;
@@ -605,13 +622,13 @@ html[dir="rtl"] .topbar nav.is-open {
 .about-resume-cta {
   display: inline-flex; align-items: center; gap: .5em; margin-top: 24px;
   padding: .78em 1.5em; border-radius: 999px; text-decoration: none;
-  background: var(--accent, #f5a05c); color: #20103D; font-weight: 700; font-size: 16px;
-  box-shadow: 0 8px 24px rgba(245, 160, 92, .32);
-  transition: transform .16s ease, box-shadow .16s ease, filter .16s ease;
+  background: var(--accent, #c9b4ff); color: #20103D; font-weight: 700; font-size: 16px;
+  box-shadow: none;
+  transition: transform .16s ease, filter .16s ease;
 }
 /* Keep the dark text on hover — the global `a:hover{color:accent}` would otherwise
    turn it amber (same as the button), making the label vanish. */
-.about-resume-cta:hover { color: #20103D; transform: translateY(-2px); box-shadow: 0 12px 30px rgba(245, 160, 92, .44); filter: brightness(1.05); }
+.about-resume-cta:hover { color: #20103D; transform: translateY(-2px); filter: brightness(1.05); }
 .about-resume-cta:focus-visible { outline: 3px solid var(--ink, #f0ebe0); outline-offset: 4px; }
 .about-resume-cta__arrow { transition: transform .16s ease; }
 .about-resume-cta:hover .about-resume-cta__arrow { transform: translateX(3px); }
@@ -634,9 +651,8 @@ html[dir="rtl"] .about-resume-cta:hover .about-resume-cta__arrow { transform: tr
   gap: 20px 24px;
 }
 .about-meta dt {
-  text-transform: uppercase;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 footer { padding: 100px 32px 40px; text-align: center; }
@@ -649,8 +665,7 @@ footer .big {
 }
 footer .big a { color: var(--accent); border-bottom: 2px solid var(--accent); }
 footer .colophon {
-  font-size: 11px;
-  text-transform: uppercase;
+  font-size: 13px;
   color: var(--muted);
   display: flex;
   justify-content: space-between;
@@ -782,6 +797,18 @@ html[dir="rtl"] .hero-naqsh {
 html[dir="rtl"] .section-link::after { content: "←"; transform: translateX(8px); }
 html[dir="rtl"] .section-link:hover::after { transform: translateX(0); }
 
+/* "View all" link under a homepage section's featured cards. */
+.section-viewall {
+  display: inline-block;
+  margin-top: 22px;
+  color: var(--accent);
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 500;
+  transition: opacity .18s ease;
+}
+.section-viewall:hover { opacity: .78; }
+
 /* ============================================================
    CATCH GAME
    ============================================================ */
@@ -810,9 +837,8 @@ html[dir="rtl"] .section-link:hover::after { transform: translateX(0); }
 
 .catch-game__controls-hint {
   color: var(--muted);
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
+  font-size: 13px;
+  letter-spacing: 0;
 }
 
 .catch-game__hud {
@@ -933,9 +959,8 @@ html[dir="rtl"] .section-link:hover::after { transform: translateX(0); }
 }
 .runner-game__controls-hint {
   color: var(--muted);
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
+  font-size: 13px;
+  letter-spacing: 0;
 }
 
 .runner-game__hud {
@@ -988,7 +1013,7 @@ html[dir="rtl"] .section-link:hover::after { transform: translateX(0); }
   left: 0;
   right: 0;
   background: linear-gradient(to bottom, #b8a6d9 0%, #9b86c4 40%, #7a64a8 100%);
-  border-top: 2px solid rgba(245, 160, 92, 0.4);
+  border-top: 2px solid rgba(201, 180, 255, 0.4);
 }
 .runner-game__ground::before {
   content: "";
@@ -1025,7 +1050,7 @@ html[dir="rtl"] .section-link:hover::after { transform: translateX(0); }
   pointer-events: none;
   will-change: transform;
   z-index: 1;
-  filter: drop-shadow(0 0 12px rgba(245, 160, 92, 0.5));
+  filter: drop-shadow(0 0 12px rgba(201, 180, 255, 0.5));
 }
 
 .runner-game__overlay {
@@ -1072,8 +1097,7 @@ html[dir="rtl"] .section-link:hover::after { transform: translateX(0); }
   left: 50%;
   transform: translate(-50%, -50%);
   font-size: 14px;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   color: var(--ink);
   background: var(--surface-1);
   padding: 12px 24px;
@@ -1106,9 +1130,8 @@ html[dir="rtl"] .section-link:hover::after { transform: translateX(0); }
   gap: 6px;
 }
 .meta-bar dt {
-  text-transform: uppercase;
-  font-size: 11px;
-  letter-spacing: 0.12em;
+  font-size: 13px;
+  letter-spacing: 0;
   color: var(--muted);
 }
 .meta-bar dd { color: var(--ink); font-size: 14px; }
@@ -1132,11 +1155,17 @@ html[dir="rtl"] .section-link:hover::after { transform: translateX(0); }
   padding-inline: 32px;
   text-align: start;
 }
+/* Vertical rhythm between stacked case-study blocks (meta bar, stat rows,
+   charts, interactive demos, milestone grids…). Single-block pages are
+   unaffected since prose breaks the adjacency. */
+.case-col + .case-col { margin-top: 28px; }
+.case-col + .prose,
+.prose + .case-col { margin-top: 0; }   /* prose owns its own padding-block */
 
 .back-link { padding-block: 8px 72px; }
 .back-link a {
   font-size: 13px;
-  letter-spacing: 0.08em;
+  letter-spacing: 0;
   color: var(--muted);
 }
 .back-link a:hover { color: var(--accent); }
@@ -1268,6 +1297,71 @@ html[lang="ar"] .haa-area { font-family: var(--font-ar); }
 }
 .haa-area:focus { outline: none; border-color: var(--accent); }
 .haa-area::placeholder { color: var(--muted); }
+
+/* Light variant — used when Haa rides inside Rafeeq's light theme (it portals to
+   <body>, outside that theme scope, so it can't inherit it; the component tags
+   itself with data-haa-theme instead). The bubble turns to a light surface with
+   dark text so it sits on the cream UI instead of being a dark purple block; the
+   figure and the orange accent are unchanged. Rafeeq dark mode keeps the exact
+   main-site purple, so nothing here touches the default. */
+.haa[data-haa-theme="light"] .haa-bubble {
+  background: linear-gradient(165deg, #ffffff 0%, #f4f1ea 100%);
+  border-color: rgba(31, 23, 48, 0.12);
+  box-shadow: 0 18px 48px rgba(31, 23, 48, 0.2);
+}
+.haa[data-haa-theme="light"] .haa-bubble::after {
+  background: #f4f1ea;
+  border-color: rgba(31, 23, 48, 0.12);
+}
+.haa[data-haa-theme="light"] .haa-hello { color: #241a3b; }
+.haa[data-haa-theme="light"] .haa-line { color: #5b5570; }
+.haa[data-haa-theme="light"] .haa-x { color: #8a84a0; }
+.haa[data-haa-theme="light"] .haa-x:hover { color: #241a3b; background: rgba(31, 23, 48, 0.06); }
+.haa[data-haa-theme="light"] .haa-btn { color: #241a3b; border-color: rgba(31, 23, 48, 0.18); }
+.haa[data-haa-theme="light"] .haa-btn:hover { background: rgba(31, 23, 48, 0.05); }
+.haa[data-haa-theme="light"] .haa-btn--primary { color: #241a3b; }
+.haa[data-haa-theme="light"] .haa-area {
+  background: #ffffff;
+  color: #241a3b;
+  border-color: rgba(31, 23, 48, 0.18);
+}
+.haa[data-haa-theme="light"] .haa-area::placeholder { color: #8a84a0; }
+
+/* Light mode: the figure is white PNGs, which vanish on the cream UI. Keep it
+   white (with its normal dark eyes) but ring it in a purple outline so it reads —
+   four 0-blur drop-shadows draw the border around the whole silhouette. */
+.haa[data-haa-theme="light"] .haa-figure { isolation: isolate; }
+/* Outline each limb on its own (8 directions for a smooth, gap-free edge) so the
+   body AND the arms each carry a full purple border — the waver no longer shows a
+   borderless edge where it meets the body. */
+.haa[data-haa-theme="light"] .haa-body,
+.haa[data-haa-theme="light"] .haa-arm-wave,
+.haa[data-haa-theme="light"] .haa-arm-still {
+  filter:
+    drop-shadow(1.6px 0 0 #3a2585) drop-shadow(-1.6px 0 0 #3a2585)
+    drop-shadow(0 1.6px 0 #3a2585) drop-shadow(0 -1.6px 0 #3a2585)
+    drop-shadow(1.1px 1.1px 0 #3a2585) drop-shadow(-1.1px 1.1px 0 #3a2585)
+    drop-shadow(1.1px -1.1px 0 #3a2585) drop-shadow(-1.1px -1.1px 0 #3a2585);
+}
+/* The eyes AND the smile live on the face layer, so one outline rings both. Match
+   the body's weight (not a thinner ring) so the fine smile stroke carries a clearly
+   visible purple border, same as the eyes. */
+.haa[data-haa-theme="light"] .haa-face {
+  filter:
+    drop-shadow(1.6px 0 0 #3a2585) drop-shadow(-1.6px 0 0 #3a2585)
+    drop-shadow(0 1.6px 0 #3a2585) drop-shadow(0 -1.6px 0 #3a2585)
+    drop-shadow(1.1px 1.1px 0 #3a2585) drop-shadow(-1.1px 1.1px 0 #3a2585)
+    drop-shadow(1.1px -1.1px 0 #3a2585) drop-shadow(-1.1px -1.1px 0 #3a2585);
+}
+/* The arms sit behind the body (under the Haa layer). */
+.haa[data-haa-theme="light"] .haa-arm-wave,
+.haa[data-haa-theme="light"] .haa-arm-still { z-index: -1; }
+
+/* Inside Rafeeq, Haa clears the ~68px "Return to portfolio" bar at the page
+   bottom so the two never overlap. Scoped by data-haa-theme (only Rafeeq sets
+   it) so the portfolio's own Haa keeps its 24px corner. */
+.haa[data-haa-theme] { inset-block-end: 88px; }
+.haa-mini[data-haa-theme] { inset-block-end: 88px; }
 
 /* The character, assembled from its layers so the arm can wave on its own.
    Percentages are relative to haaidle.png's canvas (1992×2935) and were
@@ -1405,9 +1499,8 @@ html[lang="ar"] .haa-area { font-family: var(--font-ar); }
   text-align: start;
 }
 .contact-field label {
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
+  font-size: 13px;
+  letter-spacing: 0;
   color: var(--muted);
 }
 html[lang="ar"] .contact-field label { letter-spacing: 0; text-transform: none; }
@@ -1532,9 +1625,8 @@ html[lang="ar"] .contact-btn { font-family: var(--font-ar); }
   max-width: 1200px;
   margin: 0 auto;
   padding: 40px 32px;
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
+  font-size: 13px;
+  letter-spacing: 0;
   color: var(--muted);
   flex-wrap: wrap;
   gap: 16px;
@@ -1548,28 +1640,45 @@ html[lang="ar"] .contact-btn { font-family: var(--font-ar); }
    PROJECT DETAIL PAGE — DEFINITIVE OVERRIDES
    ============================================================ */
 
-/* Eyebrow pills: 3 separate chips with space between them */
+/* Project facts (year, course, scope, status). These used to sit above the
+   title as tracked-caps pills — an eyebrow announcing the heading. They are
+   facts about the project, so they read as a plain line *under* the title and
+   deck, in the body face, sentence case, separated by hairlines. The markup
+   order is unchanged; `order` moves the row visually. */
+.project-header { display: flex; flex-direction: column; }
 .project-header .eyebrow {
+  order: 3;
   display: flex !important;
-  gap: 12px !important;
   flex-wrap: wrap !important;
-  margin-bottom: 32px !important;
+  gap: 6px 0 !important;
+  margin: 0 0 44px !important;
   background: none !important;
   padding: 0 !important;
   border-radius: 0 !important;
   justify-content: flex-start !important;
+  align-items: center;
 }
-/* Direct-child spans only, and not the status badge — otherwise this catches the
-   status badge's nested dot span and inflates it into a pill. */
-.project-header .eyebrow > span:not(.project-status) {
-  display: inline-block !important;
-  padding: 6px 14px !important;
-  background: var(--surface-1) !important;
-  border-radius: var(--r-pill) !important;
-  font-size: 11px !important;
-  text-transform: uppercase !important;
-  letter-spacing: 0.15em !important;
+.project-header .eyebrow > span {
+  display: inline-flex !important;
+  align-items: center;
+  padding: 0 !important;
+  padding-inline-end: 16px !important;
+  margin-inline-end: 16px !important;
+  background: none !important;
+  border: 0 !important;
+  border-inline-end: 1px solid var(--divider) !important;
+  border-radius: 0 !important;
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  line-height: 1.4;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
   color: var(--muted) !important;
+}
+.project-header .eyebrow > span:last-child {
+  border-inline-end: 0 !important;
+  margin-inline-end: 0 !important;
+  padding-inline-end: 0 !important;
 }
 
 /* Project title and deck — start-aligned (left in English, right in Arabic) */
@@ -1589,7 +1698,7 @@ html[lang="ar"] .contact-btn { font-family: var(--font-ar); }
   line-height: 1.5 !important;
   color: var(--muted) !important;
   font-weight: 300 !important;
-  margin-bottom: 48px !important;
+  margin-bottom: 22px !important;
   max-width: 700px !important;
 }
 
@@ -1630,9 +1739,8 @@ html[dir="rtl"] .project-header .deck {
   align-self: stretch !important;
   margin: 32px auto 48px !important;
   padding: 0 48px !important;
-  font-size: 12px !important;
-  text-transform: uppercase !important;
-  letter-spacing: 0.12em !important;
+  font-size: 13px !important;
+  letter-spacing: 0 !important;
   color: var(--muted) !important;
   text-align: start !important;
 }
@@ -1739,9 +1847,8 @@ html[lang="ar"] .runner2__prestart-sub {
 .runner2__hud {
   display: flex;
   gap: 32px;
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 0.15em;
+  font-size: 13px;
+  letter-spacing: 0;
   color: var(--muted);
   font-variant-numeric: tabular-nums;
   margin-bottom: 24px;
@@ -1991,7 +2098,7 @@ body.page-black #root { border-inline-color: transparent; }
   pointer-events: none;
   will-change: transform;
   z-index: 1;
-  filter: drop-shadow(0 0 12px rgba(245, 160, 92, 0.4));
+  filter: drop-shadow(0 0 12px rgba(201, 180, 255, 0.4));
 }
 
 /* Pre-start headline — appears below the game area, left-aligned */
@@ -2014,9 +2121,8 @@ body.page-black #root { border-inline-color: transparent; }
 }
 
 .runner2__prestart-sub {
-  font-size: 12px;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
+  font-size: 13px;
+  letter-spacing: 0;
   color: var(--ink);
   opacity: 0.65;
   margin: 0;
@@ -2067,8 +2173,7 @@ html[dir="rtl"] .runner2__prestart-sub {
   font-family: var(--font);
   font-size: 14px;
   font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   border-radius: var(--r-pill);
   cursor: pointer;
 }
@@ -2090,7 +2195,7 @@ html[dir="rtl"] .runner2__prestart-sub {
   right: 0;
   width: 420px;
   max-width: 85vw;
-  height: 100vh;
+  height: 100dvh;
   background-color: #20103d;
   display: flex;
   flex-direction: column;
@@ -2287,9 +2392,8 @@ html[dir="rtl"] .site-drawer__close {
 }
 .site-footer__locale {
   margin-top: 16px;
-  font-size: 12px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-size: 13px;
+  letter-spacing: 0;
   color: var(--muted);
 }
 
@@ -2306,10 +2410,9 @@ html[dir="rtl"] .site-drawer__close {
   gap: 14px;
 }
 .site-footer__heading {
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 500;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   color: var(--ink);
   margin-bottom: 6px;
 }
@@ -2331,7 +2434,7 @@ html[dir="rtl"] .site-drawer__close {
   padding-top: 32px;
   border-top: 1px solid var(--divider);
   font-size: 12px;
-  letter-spacing: 0.06em;
+  letter-spacing: 0;
   color: var(--muted);
 }
 .site-footer__top-link { color: var(--muted); transition: color 0.2s ease; }
@@ -2509,15 +2612,15 @@ html[lang="ar"] .project .meta { text-transform: none; letter-spacing: 0; }
   z-index: 1;
   isolation: isolate;
 }
-/* Project status pill (shown on the project page) — "Current" gets a pulsing
-   live light, "Completed" a steady muted dot. */
+/* Project status. "Current" keeps its pulsing light because it reports a live
+   state; "Completed" is just the word — a dot there would be decoration. */
 .project-status {
   display: inline-flex; align-items: center; gap: 7px;
-  padding: 5px 12px; border-radius: 999px;
-  font-size: 12px; font-weight: 700; letter-spacing: .02em; color: var(--ink);
-  background: var(--surface-1); border: 1px solid var(--divider);
+  font-size: 14px; font-weight: 600; letter-spacing: 0; color: var(--ink);
   vertical-align: middle;
 }
+.project-header .eyebrow > .project-status { color: var(--ink) !important; font-weight: 600 !important; }
+.project-status--completed .project-status__dot { display: none; }
 .project-status__dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
 .project-status--current .project-status__dot {
   background: #37d67a;

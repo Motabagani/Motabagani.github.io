@@ -39,6 +39,7 @@ export function makeRepo(uid) {
         statuses: meta.statuses || {},
         refs: meta.refs || {},
         screen: meta.screen || "home",
+        svc: meta.svc || undefined,
         data,
         docs: docRecs.map(r => r.value),
       };

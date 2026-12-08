@@ -1,4 +1,3 @@
-import TopBar from '../components/TopBar';
 import { useLanguage } from '../LanguageContext';
 import JourneyTimeline from '../components/JourneyTimeline';
 import Certifications from '../components/Certifications';
@@ -9,7 +8,6 @@ function AboutPage() {
 
   return (
     <>
-      <TopBar />
       <main id="main-content" tabIndex={-1}>
         <div className="breadcrumb">
 <a href={`/${lang}`}>{lang === 'en' ? 'Home' : 'الرئيسية'}</a>
@@ -33,9 +31,8 @@ function AboutPage() {
               width: 168px; aspect-ratio: 4 / 5; border-radius: 14px;
               object-fit: cover; object-position: 50% 28%;
               border: 1px solid var(--divider);
-              box-shadow: 0 12px 34px rgba(0, 0, 0, 0.38);
             }
-            .about-hala { margin: 0; font-size: clamp(26px, 4.4vw, 38px); font-weight: 700; letter-spacing: -0.01em; color: var(--ink); line-height: 1.12; }
+            .about-hala { margin: 0; font-size: clamp(28px, 4.6vw, 42px); font-weight: 500; letter-spacing: -0.02em; color: var(--ink); line-height: 1.12; }
             .about-hala-note { margin: 7px 0 0; font-size: 14px; color: var(--muted); font-style: italic; line-height: 1.5; }
             .about-social { display: flex; flex-wrap: wrap; gap: 10px 18px; margin: 14px 0 0; }
             .about-social a { color: var(--accent); text-decoration: none; font-weight: 600; font-size: 14.5px; }
@@ -55,9 +52,9 @@ function AboutPage() {
               <p className="deck" style={{ margin: '14px 0 6px' }}>{t.about.bio1}</p>
               <p style={{ margin: 10, color: 'var(--muted)', fontSize: 16, lineHeight: 1.55 }}>{t.about.bio2}</p>
               <p className="about-social">
-                <a href="https://github.com/Motabagani" target="_blank" rel="noreferrer">GitHub ↗</a>
-                <a href="https://www.linkedin.com/in/almutabaganih/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
-                <a href="mailto:info@motabagani.com">Email ↗</a>
+                <a href="https://github.com/Motabagani" target="_blank" rel="noreferrer">GitHub</a>
+                <a href="https://www.linkedin.com/in/almutabaganih/" target="_blank" rel="noreferrer">LinkedIn</a>
+                <a href="mailto:info@motabagani.com">Email</a>
               </p>
             </div>
           </div>

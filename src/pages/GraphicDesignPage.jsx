@@ -1,4 +1,3 @@
-import TopBar from '../components/TopBar';
 import { useLanguage } from '../LanguageContext';
 
 /* Graphic Design — landing page.
@@ -13,7 +12,6 @@ function GraphicDesignPage() {
 
   return (
     <>
-      <TopBar />
       <main id="main-content" tabIndex={-1}>
         <div className="breadcrumb">
           <a href={`/${lang}`}>{ar ? 'الرئيسية' : 'Home'}</a>
@@ -37,16 +35,16 @@ function GraphicDesignPage() {
                     alt={ar ? 'شعار النادي السعودي' : 'Saudi Student Association mark'}
                   />
                 </div>
-                <div className="meta">
-                  <span>{ar ? '٢٠٢٤' : '2024'}</span>
-                  <span>{ar ? 'هوية بصرية' : 'Visual Identity'}</span>
-                </div>
                 <h3>
                   {ar
                     ? 'النادي السعودي في جامعة كاليفورنيا سان دييغو'
                     : 'Saudi Student Association at UC San Diego'}
                 </h3>
-                <div className="arrow">{ar ? 'اقرأ المزيد ←' : 'Read more →'}</div>
+                <div className="meta">
+                  <span>{ar ? '٢٠٢٤' : '2024'}</span>
+                  <span>{ar ? 'هوية بصرية' : 'Visual Identity'}</span>
+                </div>
+                <div className="arrow">{ar ? 'اقرأ دراسة الحالة' : 'Read the case study'}</div>
               </a>
 
             </div>

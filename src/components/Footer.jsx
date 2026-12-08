@@ -66,10 +66,10 @@ function Footer() {
 
         {/* Legal / bottom bar */}
         <div className="site-footer__bottom">
-          <span>© {year} {t.name}</span>
+          <span>© {year} {lang === 'en' ? 'Hashim Motabagani' : t.name}</span>
           <span>{lang === 'en' ? '' : ''}</span>
           <a href="#top" className="site-footer__top-link" onClick={toTop}>
-            {lang === 'en' ? 'Back to top ↑' : 'العودة للأعلى ↑'}
+            {lang === 'en' ? 'Back to top' : 'العودة للأعلى'}
           </a>
         </div>
       </div>

@@ -24,7 +24,7 @@ const CSS = `
 @keyframes haa-noteup{0%{transform:translateY(0) scale(.6);opacity:0}18%{opacity:.95}100%{transform:translateY(-72px) scale(1.05);opacity:0}}
 .haa-dancing.is-playing{animation:haa-bob .9s ease-in-out infinite}
 .haa-dancing.is-playing .haa-arm{animation:haa-strum .22s ease-in-out infinite}
-.haa-note{position:absolute;font-size:24px;color:#f5a05c;opacity:0;pointer-events:none}
+.haa-note{position:absolute;font-size:24px;color:#c9b4ff;opacity:0;pointer-events:none}
 .haa-dancing.is-playing .haa-note:nth-child(1){animation:haa-noteup 2s linear infinite}
 .haa-dancing.is-playing .haa-note:nth-child(2){left:28px;animation:haa-noteup 2s linear .6s infinite}
 .haa-dancing.is-playing .haa-note:nth-child(3){left:-22px;animation:haa-noteup 2s linear 1.2s infinite}

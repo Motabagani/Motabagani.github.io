@@ -1,6 +1,7 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, cloneElement } from 'react';
 import { LanguageProvider } from './LanguageContext';
 import { navigate } from './lib/router';
+import TopBar from './components/TopBar';
 import Home from './pages/Home';
 import CodingPage from './pages/CodingPage';
 import AboutPage from './pages/AboutPage';
@@ -10,13 +11,21 @@ import ContactPage from './pages/ContactPage';
 import LegalPage from './pages/LegalPage';
 import FaqPage from './pages/FaqPage';
 import CourseRegistrationProject from './pages/CourseRegistrationProject';
+import PizzaCalculatorProject from './pages/PizzaCalculatorProject';
+import SystemsMdadmProject from './pages/SystemsMdadmProject';
+import OlistTextMiningProject from './pages/OlistTextMiningProject';
+import SystemsOrg201Project from './pages/SystemsOrg201Project';
+import Java2DDrawingProject from './pages/Java2DDrawingProject';
+import EconometricsProject from './pages/EconometricsProject';
 import Ashom1Project from './pages/Ashom1Project';
 import TrackPage from './pages/TrackPage';
 import RafeeqProject from './pages/RafeeqProject';
+import RafeeqPhone from './pages/RafeeqPhone';
 import SSAUCSDProject from './pages/SSAUCSDProject';
 import EconomicModelsPage from './pages/EconomicModelsPage';
 import GraphicDesignPage from './pages/GraphicDesignPage';
 import Error404 from './pages/Error404';
+import ComingSoonPage from './pages/ComingSoonPage';
 import Error403 from './pages/Error403';
 import Footer from './components/Footer';
 import HaaGreeter from './components/HaaGreeter';
@@ -76,9 +85,15 @@ function App() {
           '/projects/rafeeq': 'رفيق', '/rafeeq': 'رفيق',
           '/projects/ashom1': 'أسهم ١',
           '/projects/course-registration': 'نظام تسجيل المقررات',
+          '/projects/pizza-calculator': 'حاسبة حصص البيتزا',
+          '/projects/systems-mdadm': 'برمجة الأنظمة: mdadm',
+          '/projects/olist-text-mining': 'تنقيب نصوص Olist',
+          '/projects/csci201-systems': 'تنظيم أنظمة الحاسب',
+          '/projects/java-2d-drawing': 'برنامج الرسم ثنائي الأبعاد',
+          '/projects/econometrics': 'اقتصاد قياسي تطبيقي',
           '/projects/ssa-ucsd': 'النادي السعودي في UCSD',
           '/journey': 'رحلتي', '/story': 'صورة', '/legal/privacy': 'سياسة الخصوصية',
-          '/faq': 'الأسئلة الشائعة', '/403': 'الوصول مرفوض',
+          '/faq': 'الأسئلة الشائعة', '/403': 'الوصول مرفوض', '/coming-soon': 'قريباً',
         }
       : {
           '/coding': 'Coding', '/economic-models': 'Economic Models',
@@ -86,14 +101,20 @@ function App() {
           '/projects/rafeeq': 'Rafeeq', '/rafeeq': 'Rafeeq',
           '/projects/ashom1': 'Ashom 1',
           '/projects/course-registration': 'Course Registration System',
+          '/projects/pizza-calculator': 'Pizza Servings Calculator',
+          '/projects/systems-mdadm': 'Systems Programming: mdadm',
+          '/projects/olist-text-mining': 'Olist Review Text Mining',
+          '/projects/csci201-systems': 'Computer Systems Organization',
+          '/projects/java-2d-drawing': 'Java 2D Drawing Application',
+          '/projects/econometrics': 'Applied Econometrics',
           '/projects/ssa-ucsd': 'SSA at UC San Diego',
           '/journey': 'My Journey', '/story': 'Photo', '/legal/privacy': 'Privacy Policy',
-          '/faq': 'FAQ', '/403': 'Access Denied',
+          '/faq': 'FAQ', '/403': 'Access Denied', '/coming-soon': 'Coming soon',
         };
     const brand = lang === 'ar' ? 'هاشم مطبقاني' : 'Hashim Motabagani';
     const key = Object.keys(NAMES).find((k) => r === k || r.startsWith(k + '/'));
     if (!r || r === '/') {
-      document.title = lang === 'ar' ? 'هاشم مطبقاني — أعمالي' : 'Hashim Motabagani — Portfolio';
+      document.title = lang === 'ar' ? 'هاشم مطبقاني، أعمالي' : 'Hashim Motabagani: Portfolio';
     } else if (key) {
       document.title = `${NAMES[key]} · ${brand}`;
     } else {
@@ -118,6 +139,20 @@ function App() {
     page = <Ashom1Project />;
   } else if (routeWithoutLang.startsWith('/projects/course-registration')) {
     page = <CourseRegistrationProject />;
+  } else if (routeWithoutLang.startsWith('/projects/pizza-calculator')) {
+    page = <PizzaCalculatorProject />;
+  } else if (routeWithoutLang.startsWith('/projects/systems-mdadm')) {
+    page = <SystemsMdadmProject />;
+  } else if (routeWithoutLang.startsWith('/projects/olist-text-mining')) {
+    page = <OlistTextMiningProject />;
+  } else if (routeWithoutLang.startsWith('/projects/csci201-systems')) {
+    page = <SystemsOrg201Project />;
+  } else if (routeWithoutLang.startsWith('/projects/java-2d-drawing')) {
+    page = <Java2DDrawingProject />;
+  } else if (routeWithoutLang.startsWith('/projects/econometrics')) {
+    page = <EconometricsProject />;
+  } else if (routeWithoutLang.startsWith('/projects/rafeeq/phone')) {
+    page = <RafeeqPhone />;
   } else if (routeWithoutLang.startsWith('/projects/rafeeq')) {
     page = <RafeeqProject />;
   } else if (routeWithoutLang.startsWith('/projects/ssa-ucsd')) {
@@ -143,6 +178,8 @@ function App() {
     page = <ContactPage />;
   } else if (routeWithoutLang.startsWith('/faq')) {
     page = <FaqPage />;
+  } else if (routeWithoutLang.startsWith('/coming-soon')) {
+    page = <ComingSoonPage />;
   // Legal pages
   } else if (routeWithoutLang.startsWith('/legal/privacy')) {
     page = <LegalPage which="privacy" />;
@@ -176,7 +213,14 @@ function App() {
       >
         {lang === 'ar' ? 'تخطَّ إلى المحتوى الرئيسي' : 'Skip to main content'}
       </a>
-      {page}
+      {/* TopBar is rendered once here (not per page) so the header and its nav
+          drawer persist across SPA navigations instead of tearing down and
+          rebuilding on every route change. */}
+      <TopBar />
+      {/* Key the page by the language-stripped path so each navigation remounts
+          the page body and replays its intro animation, while a language toggle
+          (same path) does not. */}
+      {cloneElement(page, { key: routeWithoutLang })}
       <Footer />
       <HaaGreeter />
       <ExternalLinkGuard />

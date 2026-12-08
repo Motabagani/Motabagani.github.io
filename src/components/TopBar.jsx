@@ -16,6 +16,20 @@ function TopBar() {
   const { lang, t, switchLang } = useLanguage();
   const ar = lang === 'ar';
 
+  // The closed drawer is hidden off the right in LTR and off the left in RTL.
+  // When the language flips, the anchor side snaps instantly while the slide
+  // transform animates, so the hidden drawer would sweep across the screen.
+  // Suppress the transition for the direction flip, then restore it.
+  const prevLang = useRef(lang);
+  const [dirSwap, setDirSwap] = useState(false);
+  useEffect(() => {
+    if (prevLang.current === lang) return;
+    prevLang.current = lang;
+    setDirSwap(true);
+    const id = setTimeout(() => setDirSwap(false), 80);
+    return () => clearTimeout(id);
+  }, [lang]);
+
   const closeMenu = () => setIsOpen(false);
   // Close and return focus to the toggle (used by Escape / backdrop, where focus
   // would otherwise be lost; nav-link clicks navigate and focus <main> instead).
@@ -23,8 +37,17 @@ function TopBar() {
   const toggleLang = () => switchLang(ar ? 'en' : 'ar');
   const link = (section) => `/${lang}/${section}`;
 
+  // TopBar is mounted once and persists across SPA navigations, so it has to
+  // react to route changes itself: close the drawer (e.g. after a nav click or
+  // a browser Back with the menu open) and refresh which link is active.
+  const [route, setRoute] = useState(typeof window !== 'undefined' ? window.location.pathname : '');
+  useEffect(() => {
+    const onNav = () => { setRoute(window.location.pathname); setIsOpen(false); };
+    window.addEventListener('popstate', onNav);
+    return () => window.removeEventListener('popstate', onNav);
+  }, []);
+
   // Which primary-nav section is active, for aria-current="page".
-  const route = typeof window !== 'undefined' ? window.location.pathname : '';
   const isActive = (section) => new RegExp(`^/(en|ar)/${section}(?:[/]|$)`).test(route);
   const current = (section) => (isActive(section) ? 'page' : undefined);
 
@@ -80,7 +103,7 @@ function TopBar() {
       <nav
         id="site-navigation"
         aria-label={ar ? 'التنقل الرئيسي' : 'Primary'}
-        className={isOpen ? 'is-open' : ''}
+        className={`${isOpen ? 'is-open' : ''}${dirSwap ? ' no-dir-anim' : ''}`}
       >
         <a href={`/${lang}`} className="nav-mark" onClick={closeMenu}>
           <img src="/images/logowhite.png" alt="" className="logo" />

@@ -3,8 +3,14 @@ import { Icon, IC } from "../ui/Icon.jsx";
 import { Pill } from "../ui/atoms.jsx";
 import { num } from "../lib/num.js";
 import { Chevrons, WizardNav } from "./wizardParts.jsx";
+import { docTitle } from "../data/documents.js";
 
-export function PhaseWizard({ t, lang, user, phase, phaseRef, phaseData, setPhaseData, status, onSubmit, onApprove, onHome, toast, ctx }) {
+// Which document kinds each stage issues — so a finished stage can list them
+// with working View / Download actions right there.
+const PHASE_DOCS = { dec: ["award"], ltr: ["embassyLetter", "policeLetter", "fgAdmission"] };
+
+export function PhaseWizard({ t, lang, user, phase, phaseRef, phaseData, setPhaseData, status, onSubmit, onApprove, onHome, backLabel, toast, ctx }) {
+  const homeLabel = backLabel || t("phase.backhome");
   const [step, setStep] = useState(0);
   const [maxReached, setMaxReached] = useState(0);
   const [errors, setErrors] = useState([]);
@@ -17,11 +23,12 @@ export function PhaseWizard({ t, lang, user, phase, phaseRef, phaseData, setPhas
      status on top — not just a bare "approved" card. */
   if (status === "submitted" || status === "approved") {
     const ok = status === "approved";
+    const issuedDocs = (ctx.docs || []).filter((d) => (PHASE_DOCS[phase.id] || []).includes(d.kind));
     return (
       <div className="rq-rise">
         <button type="button" className="rq-btn rq-ghost" style={{ marginBlockEnd: 16, padding: "8px 15px", fontSize: 13.5 }}
           onClick={onHome}>
-          <Icon d={IC.back} dir size={15} />{t("phase.backhome")}
+          <Icon d={IC.back} dir size={15} />{homeLabel}
         </button>
 
         <div className={"rq-rvhead" + (ok ? " ok" : "")}>
@@ -40,6 +47,41 @@ export function PhaseWizard({ t, lang, user, phase, phaseRef, phaseData, setPhas
           </div>
         )}
 
+        {ok && issuedDocs.length > 0 && (
+          <div className="rq-card rq-panel" style={{ marginBlockEnd: 16, borderColor: "var(--accent)" }}>
+            <h2>{t("phase.issued")}</h2>
+            <div className="rq-list">
+              {issuedDocs.map((doc) => (
+                <div className="rq-item" key={doc.ref || doc.kind}>
+                  <Icon d={IC.doc} size={17} />
+                  <div className="ib2">
+                    <div className="t">{docTitle(doc, lang) || doc.kind}</div>
+                    {doc.ref && <div className="d mono" dir="ltr">{doc.ref}</div>}
+                  </div>
+                  {doc.pending ? (
+                    <div className="rq-file-acts">
+                      <span className="rq-issuer-tag">{lang === "ar" ? "بانتظار التحقق" : "Waiting for verification"}</span>
+                      <button type="button" className="rq-btn rq-ghost" style={{ padding: "8px 13px", fontSize: 13 }}
+                        onClick={() => ctx.openDocumentFile(doc, "view")}>
+                        {lang === "ar" ? "حاول مجددًا" : "Try again"}
+                      </button>
+                    </div>
+                  ) : <div className="rq-file-acts">
+                    <button type="button" className="rq-btn rq-ghost" style={{ padding: "8px 13px", fontSize: 13 }}
+                      onClick={() => ctx.openDocumentFile(doc, "view")}>
+                      <Icon d={IC.doc} size={14} />{t("files.viewpdf")}
+                    </button>
+                    <button type="button" className="rq-btn rq-ghost" style={{ padding: "8px 13px", fontSize: 13 }}
+                      onClick={() => ctx.openDocumentFile(doc, "download")}>
+                      <Icon d='<path d="M12 3v12M7 12l5 5 5-5M5 21h14"/>' size={14} />{t("files.download")}
+                    </button>
+                  </div>}
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
         <p className="rq-ro-note">{t("phase.readonly")}</p>
 
         {/* `disabled` on the fieldset makes every control inside inert, so each
@@ -47,7 +89,7 @@ export function PhaseWizard({ t, lang, user, phase, phaseRef, phaseData, setPhas
         <fieldset className="rq-ro" disabled>
           {steps.map((s, i) => (
             <div className="rq-card rq-panel" key={s.titleKey} style={{ marginBlockEnd: 14 }}>
-              <h2>{num(i + 1, lang)} · {t(s.titleKey)}</h2>
+              <h2>{num(i + 1, lang)}. {t(s.titleKey)}</h2>
               <p className="sub">{t(s.subKey)}</p>
               {s.render({ t, lang, user, data: phaseData, setData: () => {}, errors: [], ctx })}
             </div>
@@ -55,7 +97,7 @@ export function PhaseWizard({ t, lang, user, phase, phaseRef, phaseData, setPhas
         </fieldset>
 
         <button type="button" className="rq-btn rq-ghost" onClick={onHome}>
-          <Icon d={IC.back} dir size={15} />{t("phase.backhome")}
+          <Icon d={IC.back} dir size={15} />{homeLabel}
         </button>
         {!ok && <div className="rq-sim">{t("brand.disclaimer")}</div>}
       </div>
@@ -79,7 +121,7 @@ export function PhaseWizard({ t, lang, user, phase, phaseRef, phaseData, setPhas
           if (step > 0) { setStep(step - 1); setErrors([]); window.scrollTo({ top: 0, behavior: "smooth" }); }
           else onHome();
         }}>
-        <Icon d={IC.back} dir size={15} />{step > 0 ? t("phase.back") : t("phase.backhome")}
+        <Icon d={IC.back} dir size={15} />{step > 0 ? t("phase.back") : homeLabel}
       </button>
       <div style={{ display: "flex", alignItems: "baseline", gap: 12, marginBlockEnd: 12, flexWrap: "wrap" }}>
         <h1 style={{ fontSize: 24 }}>{t(phase.nameKey)}</h1>
@@ -94,6 +136,7 @@ export function PhaseWizard({ t, lang, user, phase, phaseRef, phaseData, setPhas
         <p className="sub">{t(cur.subKey)}</p>
         {cur.render({ t, lang, user, data: phaseData, setData: setPhaseData, errors, ctx })}
         <WizardNav t={t} isFirst={step === 0} isLast={step === steps.length - 1}
+          submitKey={phase.auto ? "phase.submit.auto" : "phase.submit"}
           onBack={() => { setStep(step - 1); setErrors([]); window.scrollTo({ top: 0, behavior: "smooth" }); }}
           onSave={() => toast(t("phase.saved"))}
           onNext={goNext} />

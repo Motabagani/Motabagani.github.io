@@ -1,5 +1,4 @@
 import { useLayoutEffect, useRef, useState } from 'react';
-import TopBar from '../components/TopBar';
 import ProjectCard from '../components/ProjectCard';
 import { useLanguage } from '../LanguageContext';
 import { codingProjects } from '../data/codingProjects';
@@ -108,9 +107,9 @@ function Home() {
 
   return (
     <>
-      <TopBar />
 
-      <main id="main-content" tabIndex={-1}>
+      {/* no-page-intro: the hala hero is Home's own opening (keep it minimal). */}
+      <main id="main-content" className="no-page-intro" tabIndex={-1}>
         <section className={`hero container hero--hala${lang === 'ar' ? ' hero--hala-ar' : ''}${!playHalaIntro ? ' is-static' : ''}${heroReady ? ' is-ready' : ''}`}>
           <img src="/images/naqsh.png" alt="" className="hero-naqsh" />
           <style>{`
@@ -154,11 +153,10 @@ function Home() {
               padding: .72em 1.5em; border: 0; border-radius: 999px; cursor: pointer;
               font-size: clamp(15px, 1.6vw, 18px); font-weight: 700; letter-spacing: .01em;
               /* Dark-purple text on the amber accent: ~8:1 contrast (white was ~2.1:1). */
-              color: #20103D; background: var(--accent, #f5a05c);
-              box-shadow: 0 8px 26px rgba(245, 160, 92, .34);
-              transition: transform .16s ease, box-shadow .16s ease, filter .16s ease;
+              color: #20103D; background: var(--accent, #c9b4ff);
+              transition: transform .16s ease, filter .16s ease;
             }
-            .hala-cta:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(245, 160, 92, .46); filter: brightness(1.05); }
+            .hala-cta:hover { transform: translateY(-2px); filter: brightness(1.05); }
             .hala-cta:active { transform: translateY(0); }
             .hala-cta:focus-visible { outline: 3px solid var(--ink, #f0ebe0); outline-offset: 4px; }
             .hala-cta__arrow { display: inline-block; transition: transform .16s ease; }
@@ -230,7 +228,7 @@ function Home() {
               /* Fill the phone screen and center the hero so the next section
                  (About) starts on the following scroll instead of peeking in. */
               .hero--hala {
-                min-height: calc(100vh - 78px);
+                min-height: calc(100dvh - 78px);
                 min-height: calc(100lvh - 78px);   /* fill the tallest state so About never peeks */
                 display: flex; flex-direction: column; justify-content: center; align-items: center;
                 padding-top: 0; padding-bottom: 0;
@@ -328,7 +326,7 @@ function Home() {
                 </div>
                 <a className="about-resume-cta" href={`/${lang}/about`}>
                   {t.about.resumeCta}
-                  <span className="about-resume-cta__arrow" aria-hidden="true">{lang === 'ar' ? '←' : '→'}</span>
+                  
                 </a>
               </div>
               <div className="about-meta">
@@ -341,7 +339,7 @@ function Home() {
                   <dd>{t.about.meta.toolsValue}</dd>
                   <dt>{t.about.meta.elsewhere}</dt>
                   <dd>
-                    <a href="https://github.com/Motabagani" target="_blank" rel="noreferrer">GitHub</a> ·{' '}
+                    <a href="https://github.com/Motabagani" target="_blank" rel="noreferrer">GitHub</a>{lang === 'ar' ? '، ' : ', '}
                     <a href="https://www.linkedin.com/in/almutabaganih/" target="_blank" rel="noreferrer">LinkedIn</a>
                   </dd>
                 </dl>
@@ -359,7 +357,7 @@ function Home() {
               </a>
             </div>
             <div className="projects">
-              {codingProjects.map((p) => (
+              {codingProjects.filter((p) => p.featured).map((p) => (
                 <ProjectCard
                   key={pick(p.title)}
                   year={pick(p.year)}
@@ -369,11 +367,15 @@ function Home() {
                   tags={p.tags}
                   image={p.image}
                   thumbClass={p.thumbClass}
+                  cta={pick(p.cta)}
                   hideDescription
                   href={p.href(lang)}
                 />
               ))}
             </div>
+            <a className="section-viewall" href={`/${lang}/coding`}>
+              {lang === 'ar' ? 'كل مشاريع البرمجة' : 'All coding projects'}
+            </a>
           </div>
         </section>
 
@@ -396,6 +398,7 @@ function Home() {
                   tags={p.tags}
                   image={p.image}
                   thumbClass={p.thumbClass}
+                  cta={pick(p.cta)}
                   hideDescription
                   href={p.href(lang)}
                 />
@@ -420,16 +423,16 @@ function Home() {
                     alt={lang === 'ar' ? 'شعار النادي السعودي' : 'Saudi Student Association mark'}
                   />
                 </div>
-                <div className="meta">
-                  <span>{lang === 'ar' ? '٢٠٢٤' : '2024'}</span>
-                  <span>{lang === 'ar' ? 'هوية بصرية' : 'Visual Identity'}</span>
-                </div>
                 <h3>
                   {lang === 'ar'
                     ? 'النادي السعودي في جامعة كاليفورنيا سان دييغو'
                     : 'Saudi Student Association at UC San Diego'}
                 </h3>
-                <div className="arrow">{lang === 'ar' ? 'اقرأ المزيد ←' : 'Read more →'}</div>
+                <div className="meta">
+                  <span>{lang === 'ar' ? '٢٠٢٤' : '2024'}</span>
+                  <span>{lang === 'ar' ? 'هوية بصرية' : 'Visual Identity'}</span>
+                </div>
+                <div className="arrow">{lang === 'ar' ? 'اقرأ دراسة الحالة' : 'Read the case study'}</div>
               </a>
             </div>
           </div>

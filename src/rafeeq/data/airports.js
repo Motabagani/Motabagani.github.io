@@ -1,14 +1,14 @@
 export const VISA_GROUPS=[
- {grp:'United States',ar:'الولايات المتحدة',items:['F-1 — Academic student','F-2 — Dependent of F-1','J-1 — Exchange visitor','J-2 — Dependent of J-1','M-1 — Vocational student','M-2 — Dependent of M-1'],arItems:['F-1 · تأشيرة طالب','F-2 · مرافق حامل F-1','J-1 · زائر تبادل','J-2 · مرافق حامل J-1','M-1 · طالب مهني','M-2 · مرافق حامل M-1']},
- {grp:'United Kingdom',ar:'المملكة المتحدة',items:['Student visa','Child Student visa','Student dependant — partner','Student dependant — child'],arItems:['تأشيرة طالب','تأشيرة طالب قاصر','مرافق طالب — الزوج/الزوجة','مرافق طالب — طفل']},
+ {grp:'United States',ar:'الولايات المتحدة',items:['F-1: Academic student','F-2: Dependent of F-1','J-1: Exchange visitor','J-2: Dependent of J-1','M-1: Vocational student','M-2: Dependent of M-1'],arItems:['F-1: تأشيرة طالب','F-2: مرافق حامل F-1','J-1: زائر تبادل','J-2: مرافق حامل J-1','M-1: طالب مهني','M-2: مرافق حامل M-1']},
+ {grp:'United Kingdom',ar:'المملكة المتحدة',items:['Student visa','Child Student visa','Student dependant: partner','Student dependant: child'],arItems:['تأشيرة طالب','تأشيرة طالب قاصر','مرافق طالب: الزوج/الزوجة','مرافق طالب: طفل']},
  {grp:'Canada',ar:'كندا',items:['Study permit','Spouse open work permit','Dependent visitor record','Minor child study permit'],arItems:['تصريح دراسة','تصريح عمل مفتوح للزوج/الزوجة','سجل زائر لمرافق','تصريح دراسة لطفل قاصر']},
  {grp:'Australia',ar:'أستراليا',items:['Student visa (subclass 500)','Student dependent (subclass 500)','Student Guardian (subclass 590)'],arItems:['تأشيرة طالب (500)','مرافق طالب (500)','وصي طالب (590)']},
  {grp:'New Zealand',ar:'نيوزيلندا',items:['Student visa','Partner of a Student visa','Dependent Child Student visa'],arItems:['تأشيرة طالب','تأشيرة شريك طالب','تأشيرة طفل مرافق']},
  {grp:'Schengen / Europe',ar:'شنغن / أوروبا',items:['National student visa (type D)','Student residence permit','Family reunification permit'],arItems:['تأشيرة طالب وطنية (نوع D)','تصريح إقامة طالب','تصريح لمّ شمل عائلي']},
- {grp:'Ireland',ar:'أيرلندا',items:['Stamp 2 — Student','Stamp 3 — Dependent'],arItems:['Stamp 2 — طالب','Stamp 3 — مرافق']},
+ {grp:'Ireland',ar:'أيرلندا',items:['Stamp 2: Student','Stamp 3: Dependent'],arItems:['Stamp 2: طالب','Stamp 3: مرافق']},
  {grp:'Japan',ar:'اليابان',items:['Student (Ryugaku)','Dependent (Kazoku Taizai)'],arItems:['طالب (Ryugaku)','مرافق (Kazoku Taizai)']},
  {grp:'South Korea',ar:'كوريا الجنوبية',items:['D-2 Student','F-3 Dependent'],arItems:['D-2 طالب','F-3 مرافق']},
- {grp:'China',ar:'الصين',items:['X1 — Long-term student','X2 — Short-term student','S1 / S2 — Family of student'],arItems:['X1 — طالب طويل الأمد','X2 — طالب قصير الأمد','S1 / S2 — عائلة طالب']},
+ {grp:'China',ar:'الصين',items:['X1: Long-term student','X2: Short-term student','S1 / S2: Family of student'],arItems:['X1: طالب طويل الأمد','X2: طالب قصير الأمد','S1 / S2: عائلة طالب']},
  {grp:'Gulf & Middle East',ar:'الخليج والشرق الأوسط',items:['Student residence visa','Family / dependent residence visa'],arItems:['تأشيرة إقامة طالب','تأشيرة إقامة عائلية / مرافق']},
  {grp:'Other region',ar:'منطقة أخرى',items:['Student visa','Dependent / family visa','Residence permit (study)'],arItems:['تأشيرة طالب','تأشيرة مرافق / عائلية','تصريح إقامة (دراسة)']},
 ];

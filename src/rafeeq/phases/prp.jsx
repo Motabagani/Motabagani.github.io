@@ -1,13 +1,14 @@
 import { Icon, IC } from "../ui/Icon.jsx";
 import { Field, Pill } from "../ui/atoms.jsx";
 import { DateField } from "../ui/DateField.jsx";
-import { Combo, optCountries } from "../ui/Combo.jsx";
+import {Combo, optCountries, Select} from "../ui/Combo.jsx";
 import { num } from "../lib/num.js";
 import { isoOf } from "../lib/dates.js";
 import { awardSAR, awardLocal, awardBoth, money } from "../lib/money.js";
 import { cLabel } from "../data/countries.js";
 import { priorLevels, moeHistory } from "../data/academic.js";
 import { putAttachment, fileName } from "../storage/attachments.js";
+import {DocSlot, ExtraDocs} from "../ui/DocSlot.jsx";
 
 export const P1_STEPS = [
   {
@@ -20,7 +21,7 @@ export const P1_STEPS = [
           <div><div className="k">{t("p1.s1.field.name")}</div><div className="v">{user.name[lang]}</div></div>
           <div><div className="k">{t("p1.s1.field.program")}</div><div className="v">{user.program[lang]}</div></div>
           <div><div className="k">{t("p1.s1.field.uni")}</div><div className="v">{user.university[lang]}</div></div>
-          <div><div className="k">{t("p1.s1.field.degree")}</div><div className="v">{user.degree[lang]}</div></div>
+          <div><div className="k">{t("p1.s1.field.degree")}</div><div className="v">{[user.degree && user.degree[lang], user.major && user.major[lang]].filter(Boolean).join(lang === "ar" ? "، " : ", ")}</div></div>
           <div><div className="k">{t("p1.s1.field.term")}</div><div className="v">{user.startTerm[lang]}</div></div>
           <div><div className="k">{t("p1.s1.field.stipend")}</div><div className="v mono" dir="ltr">{awardBoth(user)}</div></div>
         </div>
@@ -33,10 +34,16 @@ export const P1_STEPS = [
   },
   {
     titleKey: "p1.s2.title", subKey: "p1.s2.sub",
-    validate: (d, ctx) => priorLevels(ctx.user).filter(lv => !((d.qualDocs || {})[lv])).map(lv => "qd-" + lv),
+    /* Only the latest qualification needs its certificate; the earlier ones
+       are on the ministry record already. */
+    validate: (d, ctx) => {
+      const latest = priorLevels(ctx.user).slice(-1)[0];
+      return latest && !((d.qualDocs || {})[latest]) ? ["qd-" + latest] : [];
+    },
     errToast: "err.docrequired",
-    render: ({ t, lang, user, data, setData, errors }) => {
+    render: ({ t, lang, user, data, setData, errors, ctx }) => {
       const levels = priorLevels(user);
+      const latest = levels[levels.length - 1];
       const hist = moeHistory(levels);
       const docs = data.qualDocs || {};
       const hsType = hist.hs.type.k;
@@ -66,31 +73,24 @@ export const P1_STEPS = [
                   {row(t("p1.s2.gpa"), rec.gpa + " / " + rec.scale, true)}
                 </div>
 
-                <div className={"rq-item" + (errors.includes("qd-" + lv) ? " err" : "")}>
-                  <Icon d={IC.doc} size={17} />
-                  <div className="ib2">
-                    <div className="t">{t("p1.s2.doc.of", { lvl: t("p1.s2.lvl." + lv) })}</div>
-                    <div className={"d" + (docs[lv] ? " mono" : "")} dir={docs[lv] ? "ltr" : undefined}>
-                      {fileName(docs[lv]) || t("p1.s2.doc.ph")}
+                {lv !== latest ? (
+                  <div className="rq-item">
+                    <Icon d={IC.check} size={17} />
+                    <div className="ib2">
+                      <div className="t">{lang === "ar" ? "لا يلزم رفع مستند" : "No upload needed"}</div>
+                      <div className="d">{lang === "ar" ? "مؤهلك الأحدث يكفي؛ هذا المؤهل مسجّل لدى الوزارة." : "Your latest qualification is enough; this one is already on the ministry record."}</div>
                     </div>
                   </div>
-                  {docs[lv]
-                    ? (<div className="rq-file-acts">
-                        <Pill tone="green">{t("p3.s3.doc.attached")}</Pill>
-                        <button type="button" className="rq-iconbtn danger" title={t("doc.remove")}
-                          aria-label={t("doc.remove")} onClick={() => setDoc(lv, null)}>
-                          <Icon d='<path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v6M14 11v6"/>' size={14} />
-                        </button>
-                      </div>)
-                    : <label className="rq-btn rq-ghost" style={{ padding: "8px 14px", fontSize: 13.5 }}>
-                        <Icon d={IC.paperclip} size={15} />{t("p3.s3.doc.attach")}
-                        <input type="file" accept=".pdf,image/*" style={{ display: "none" }}
-                          onChange={async e => { const f = e.target.files[0]; if (f) setDoc(lv, await putAttachment(f)); }} />
-                      </label>}
-                </div>
+                ) : (
+                <DocSlot lang={lang} label={t("p1.s2.doc.of", { lvl: t("p1.s2.lvl." + lv) })} required
+                  error={errors.includes("qd-" + lv)} value={docs[lv] || null} onChange={(nv) => setDoc(lv, nv)}
+                  uploads={(ctx && ctx.userDocuments) || []} hint={t("p1.s2.doc.ph")} />
+                )}
               </div>
             );
           })}
+          <ExtraDocs lang={lang} items={data.moreDocs} onChange={(v) => setData({ ...data, moreDocs: v })}
+            uploads={(ctx && ctx.userDocuments) || []} />
           <p className="rq-stub-note">{t("p1.s2.moe")}</p>
         </>
       );
@@ -134,10 +134,8 @@ export const P1_STEPS = [
                 </div>
                 <div style={{ minWidth: 130 }}>
                   <Field label={t("p1.s4.relation")}>
-                    <select value={dep.relation} onChange={e => upd(i, { relation: e.target.value })}>
-                      <option value="spouse">{t("p1.s4.rel.spouse")}</option>
-                      <option value="child">{t("p1.s4.rel.child")}</option>
-                    </select>
+                    <Select lang={lang} value={dep.relation} onChange={x => upd(i, { relation: x })}
+                      options={[{ v: "spouse", label: t("p1.s4.rel.spouse") }, { v: "child", label: t("p1.s4.rel.child") }]} />
                   </Field>
                 </div>
                 <div style={{ minWidth: 150 }}>

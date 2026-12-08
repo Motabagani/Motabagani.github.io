@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import TopBar from '../components/TopBar';
 import ProjectCard from '../components/ProjectCard';
 import { useLanguage } from '../LanguageContext';
 import { codingProjects, CODING_COLLECTIONS } from '../data/codingProjects';
@@ -26,13 +25,13 @@ function CodingPage() {
       tags={p.tags}
       image={p.image}
       thumbClass={p.thumbClass}
+      cta={pick(p.cta)}
       href={p.href(lang)}
     />
   );
 
   return (
     <>
-      <TopBar />
       <main id="main-content" tabIndex={-1}>
         <div className="breadcrumb">
           <a href={`/${lang}`}>{ar ? 'الرئيسية' : 'Home'}</a>
@@ -44,8 +43,8 @@ function CodingPage() {
           <h1>{t.sections.coding}</h1>
           <p className="deck">
             {ar
-              ? 'مشاريع في البرمجة — تطبيقات وأنظمة بنيتها من الصفر.'
-              : 'Programming projects — apps and systems built from the ground up.'}
+              ? 'تطبيقات وأنظمة كتبتها بنفسي، من حاسبات في المتصفح إلى برمجة الأنظمة بلغة C.'
+              : 'Apps and systems I wrote myself, from in-browser calculators to systems programming in C.'}
           </p>
         </header>
 

@@ -11,11 +11,14 @@ import { makeRepo } from "./repo.js";
    here — makeRepo returns the same promises either way.
    ========================================================================== */
 const EMPTY = {
-  statuses: { p1: "in_progress", pa: "locked", p2: "locked", p3: "locked" },
+  statuses: { p1: "in_progress", dec: "locked", ltr: "locked", pa: "locked", p2: "locked", pt: "locked", p3: "locked" },
   refs: {},
   screen: "home",
-  data: { p1: {}, pa: {}, p2: {}, p3: {} },
+  data: { p1: {}, ltr: {}, fin: {}, dec: {}, pt: {}, p3: {}, pa: {}, p2: {} },
   docs: [],
+  /* The portal beside the journey: service requests, unsent drafts, starred
+     services, which inbox items were opened, and the date each phase cleared. */
+  svc: { reqs: [], drafts: [], favs: [], read: {}, stamps: {}, rec: {}, threads: [] },
 };
 
 export function usePersistentState(uid) {
@@ -26,6 +29,9 @@ export function usePersistentState(uid) {
 
   const [state, setState] = useState(EMPTY);
   const [ready, setReady] = useState(false);
+  /* Whose file is actually loaded. `ready` alone stays true for a moment after
+     the student changes, before the new file has been read. */
+  const [loadedUid, setLoadedUid] = useState(null);
   const saveTimer = useRef(null);
   const lastSaved = useRef("");
 
@@ -33,14 +39,24 @@ export function usePersistentState(uid) {
   useEffect(() => {
     let alive = true;
     setReady(false);
+    setLoadedUid(null);
     (async () => {
       try {
         const loaded = await repo.current.load();
-        if (alive) setState(loaded ? { ...EMPTY, ...loaded } : EMPTY);
+        // Deep-merge the per-phase maps so a session saved before a phase
+        // existed still gets that phase's defaults (status + empty data) —
+        // otherwise new stages would be missing and crash on open.
+        const merged = loaded ? {
+          ...EMPTY, ...loaded,
+          statuses: { ...EMPTY.statuses, ...(loaded.statuses || {}) },
+          data: { ...EMPTY.data, ...(loaded.data || {}) },
+          svc: { ...EMPTY.svc, ...(loaded.svc || {}) },
+        } : EMPTY;
+        if (alive) setState(merged);
       } catch {
         if (alive) setState(EMPTY);
       } finally {
-        if (alive) setReady(true);
+        if (alive) { setReady(true); setLoadedUid(uid); }
       }
     })();
     return () => { alive = false; };
@@ -55,7 +71,7 @@ export function usePersistentState(uid) {
     saveTimer.current = setTimeout(async () => {
       lastSaved.current = snap;
       const r = repo.current;
-      await r.saveMeta({ statuses: state.statuses, refs: state.refs, screen: state.screen });
+      await r.saveMeta({ statuses: state.statuses, refs: state.refs, screen: state.screen, svc: state.svc });
       await Promise.all(Object.entries(state.data).map(([pid, d]) => r.savePhase(pid, d)));
       await Promise.all((state.docs || []).map(doc => r.issueDocument(doc)));
     }, 350);
@@ -68,5 +84,5 @@ export function usePersistentState(uid) {
     setState(EMPTY);
   }, []);
 
-  return { state, setState, ready, reset, repo: repo.current };
+  return { state, setState, ready, loadedUid, reset, repo: repo.current };
 }

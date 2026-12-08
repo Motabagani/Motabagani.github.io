@@ -1,3 +1,4 @@
+import { ALL_MAJORS } from "./majors.js";
 /* Reference tables that are the same in every session. */
 export const AWARD_SAR = 6512.50;
 export const CURRENCY = {
@@ -52,6 +53,9 @@ export const UNIS = [
   { r: 28, en: "University of California San Diego", ar: "\u062c\u0627\u0645\u0639\u0629 \u0643\u0627\u0644\u064a\u0641\u0648\u0631\u0646\u064a\u0627 \u0633\u0627\u0646 \u062f\u064a\u064a\u063a\u0648", c: "US" },
   { r: 29, en: "Zhejiang University", ar: "\u062c\u0627\u0645\u0639\u0629 \u062c\u064a\u062c\u064a\u0627\u0646\u063a", c: "CN" },
   { r: 30, en: "Washington University in St Louis", ar: "\u062c\u0627\u0645\u0639\u0629 \u0648\u0627\u0634\u0646\u0637\u0646 \u0641\u064a \u0633\u0627\u0646\u062a \u0644\u0648\u064a\u0633", c: "US" },
+  { r: 31, en: "New York University", ar: "جامعة نيويورك", c: "US" },
+  { r: 32, en: "University of Illinois Urbana-Champaign", ar: "جامعة إلينوي في أوربانا-شامبين", c: "US" },
+  { r: 33, en: "Penn State University", ar: "جامعة ولاية بنسلفانيا", c: "US" },
 ];
 export const DEGREES = [
   { en: "Bachelor\u2019s",     ar: "\u0628\u0643\u0627\u0644\u0648\u0631\u064a\u0648\u0633", lvl: "ug" },
@@ -72,7 +76,8 @@ export const PROGRAMS = {
       en: "Custodian of the Two Holy Mosques Scholarship Program \u2014 Research & Development path" },
   ],
 };
-export const MAJORS = [
+/* The common majors a randomly drawn student is given (all exist in ALL_MAJORS). */
+export const COMMON_MAJORS = [
   { en: "Computer Science", ar: "\u0639\u0644\u0648\u0645 \u0627\u0644\u062d\u0627\u0633\u0628" },
   { en: "Computer Science & Economics", ar: "\u0639\u0644\u0648\u0645 \u0627\u0644\u062d\u0627\u0633\u0628 \u0648\u0627\u0644\u0627\u0642\u062a\u0635\u0627\u062f" },
   { en: "Software Engineering", ar: "\u0647\u0646\u062f\u0633\u0629 \u0627\u0644\u0628\u0631\u0645\u062c\u064a\u0627\u062a" },
@@ -101,6 +106,8 @@ export const MAJORS = [
   { en: "Psychology", ar: "\u0639\u0644\u0645 \u0627\u0644\u0646\u0641\u0633" },
   { en: "Education", ar: "\u0627\u0644\u062a\u0631\u0628\u064a\u0629" },
 ];
+/* Every major, grouped by field in data/majors.js. */
+export const MAJORS = ALL_MAJORS;
 export const TERMS = [
   { en: "Fall 2026",   ar: "\u062e\u0631\u064a\u0641 \u0662\u0660\u0662\u0666" },
   { en: "Spring 2027", ar: "\u0631\u0628\u064a\u0639 \u0662\u0660\u0662\u0667" },
@@ -115,3 +122,33 @@ export const EXTERNAL_STUB = {
   qiyas: null,             // قياس — Qudurat / aptitude scores
   highSchool: null,        // وزارة التعليم / مركز المعلومات الوطني — high-school data
 };
+
+/* The award already exists in the system before the student signs in — exactly like
+   Safeer2, where the program issues it and the portal only reveals it. The degree
+   decides the track, and الرواد draws only from the approved ranked universities.
+   Shared so both the full registration and the quick Nafath sign-in reveal a
+   real, varied award rather than a single hard-coded placeholder. */
+const pickOne = (a) => a[Math.floor(Math.random() * a.length)];
+export function assignAward(chosen) {
+  /* A university picked at the door is kept; everything else is drawn. Country
+     and currency always follow the university, the track follows the degree. */
+  const uni = (chosen && UNIS.find((u) => u.en === chosen || u.ar === chosen)) || pickOne(UNIS);
+  const deg = pickOne(DEGREES);
+  const maj = pickOne(COMMON_MAJORS);
+  const term = pickOne(TERMS);
+  const prog = pickOne(PROGRAMS[deg.lvl]);
+  const cur = CURRENCY[uni.c];
+  const ctry = COUNTRY[uni.c];
+  return {
+    award_sar: AWARD_SAR,
+    currency: cur.code,
+    country: { ar: ctry.ar, en: ctry.en, c: uni.c },
+    program: { ar: prog.ar, en: prog.en },
+    track: prog.key,
+    university: { ar: uni.ar, en: uni.en },
+    uni_rank: uni.r,
+    degree: { ar: deg.ar, en: deg.en },
+    major: { ar: maj.ar, en: maj.en },
+    startTerm: { ar: term.ar, en: term.en },
+  };
+}

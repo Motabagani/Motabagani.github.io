@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import TopBar from '../components/TopBar';
 import { useLanguage } from '../LanguageContext';
 import { CATS, findBySlug } from '../data/journey';
 import MujocoViewer from '../components/MujocoViewer';
@@ -25,14 +24,15 @@ const CSS = `
   min-height: clamp(170px, 24vw, 250px);
 }
 .jd__hero-mark { height: clamp(70px, 12vw, 120px); width: auto; display: block; }
-.jd__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 8px; }
-.jd__date { font-size: 13px; font-weight: 600; letter-spacing: .02em; color: var(--muted); font-variant-numeric: tabular-nums; }
+.jd__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 0; margin: 10px 0 0; font-size: 14px; color: var(--muted); }
+.jd__track { padding-inline-start: 14px; margin-inline-start: 14px; border-inline-start: 1px solid var(--divider); }
+.jd__date { font-variant-numeric: tabular-nums; }
 .jd__tag {
-  font-size: 11.5px; font-weight: 700; letter-spacing: .03em; text-transform: uppercase;
-  color: var(--dot); padding: 3px 10px; border-radius: var(--r-pill);
+  font-size:13px; font-weight: 700; letter-spacing: .03em; color: var(--dot); padding: 3px 10px; border-radius: var(--r-pill);
   background: color-mix(in srgb, var(--dot) 15%, transparent);
 }
-.jd__title { margin: 0; font-size: clamp(26px, 4.4vw, 40px); font-weight: 700; letter-spacing: -.01em; color: var(--ink); line-height: 1.15; }
+.jd__title { margin: 0; font-size: clamp(30px, 4.8vw, 46px); font-weight: 500; letter-spacing: -.02em; color: var(--ink); line-height: 1.12; }
+html[lang="ar"] .jd__title { letter-spacing: 0; line-height: 1.3; }
 .jd__org { margin: 8px 0 0; font-size: 17px; color: var(--accent); }
 .jd__sim { margin: 30px 0 0; }
 .jd__sim-toggle { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
@@ -41,7 +41,7 @@ const CSS = `
 .jd__sim-cap { margin: 12px 0 0; font-size: 13px; color: var(--muted); }
 .jd__poster { margin: 30px 0 0; }
 .jd__poster a { display: block; }
-.jd__poster img { width: 100%; height: auto; display: block; border-radius: 14px; border: 1px solid var(--divider); background: var(--surface-1); box-shadow: 0 10px 30px rgba(0,0,0,0.28); transition: transform .18s ease; }
+.jd__poster img { width: 100%; height: auto; display: block; border-radius: 22px; background: var(--surface-1); transition: transform .18s ease; }
 .jd__poster a:hover img { transform: translateY(-2px); }
 .jd__poster figcaption { margin: 10px 2px 0; font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; }
 .jd__poster figcaption a { color: var(--accent); text-decoration: none; font-weight: 600; }
@@ -53,7 +53,7 @@ const CSS = `
 .jd__photos { margin: 30px 0 0; display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start; }
 .jd__photos img {
   max-width: 100%; max-height: 460px; width: auto; height: auto; display: block;
-  border-radius: 16px; border: 1px solid var(--divider); background: var(--surface-1);
+  border-radius: 22px; background: var(--surface-1);
 }
 
 .jd__links { margin: 28px 0 0; display: flex; flex-wrap: wrap; gap: 10px; }
@@ -79,11 +79,10 @@ function JourneyDetail({ slug }) {
   // Unknown slug → show the real 404 page rather than an inline "not found".
   if (!it) return <Error404 />;
 
-  const backLabel = isEn ? '← Back to my journey' : 'العودة إلى رحلتي ←';
+  const backLabel = isEn ? 'Back to my journey' : 'العودة إلى رحلتي';
 
   return (
     <>
-      <TopBar />
       <main id="main-content" tabIndex={-1}>
         <div className="breadcrumb">
           <a href={`/${lang}`}>{isEn ? 'Home' : 'الرئيسية'}</a>
@@ -111,12 +110,13 @@ function JourneyDetail({ slug }) {
                     <img src={it.hero.img} alt="" className="jd__hero-mark" />
                   </div>
                 )}
-                <div className="jd__meta">
-                  <span className="jd__date">{isEn ? it.date.en : it.date.ar}</span>
-                  <span className="jd__tag">{isEn ? c.en : c.ar}</span>
-                </div>
                 <h1 className="jd__title">{isEn ? it.title.en : it.title.ar}</h1>
                 <p className="jd__org">{isEn ? it.org.en : it.org.ar}</p>
+                {/* Dates and track follow the title as a byline, not a tag above it. */}
+                <p className="jd__meta">
+                  <span className="jd__date">{isEn ? it.date.en : it.date.ar}</span>
+                  <span className="jd__track">{isEn ? c.en : c.ar}</span>
+                </p>
 
                 {m.body && <p className="jd__body">{isEn ? m.body.en : m.body.ar}</p>}
 
@@ -139,7 +139,7 @@ function JourneyDetail({ slug }) {
                         labels={{
                           arm: isEn ? 'Arm' : 'ذراع',
                           reset: isEn ? 'Reset' : 'إعادة',
-                          hint: isEn ? 'drag to orbit · scroll to zoom' : 'اسحب للدوران · مرّر للتكبير',
+                          hint: isEn ? 'drag to orbit, scroll to zoom' : 'اسحب للدوران، مرّر للتكبير',
                           loading: isEn ? 'Loading model…' : 'جارٍ تحميل النموذج…',
                           errorMsg: isEn ? 'Couldn’t load the model.' : 'تعذّر تحميل النموذج.',
                         }}
@@ -150,11 +150,11 @@ function JourneyDetail({ slug }) {
                     <p className="jd__sim-cap">
                       {m.sim[simIdx].kind === 'control'
                         ? (isEn
-                          ? 'The real MuJoCo DeltaZ, running in your browser — move the sliders to drive each of the 3 arms; drag to orbit, scroll to zoom.'
-                          : 'روبوت DeltaZ الحقيقي من MuJoCo يعمل في متصفحك — حرّك المؤشرات للتحكم في كل ذراع من الأذرع الثلاثة؛ اسحب للدوران، ومرّر للتكبير.')
+                          ? 'The real MuJoCo DeltaZ, running in your browser, move the sliders to drive each of the 3 arms; drag to orbit, scroll to zoom.'
+                          : 'روبوت DeltaZ الحقيقي من MuJoCo يعمل في متصفحك، حرّك المؤشرات للتحكم في كل ذراع من الأذرع الثلاثة؛ اسحب للدوران، ومرّر للتكبير.')
                         : (isEn
-                          ? 'Recorded playback of the soft-body model — drag to orbit, scroll to zoom.'
-                          : 'تشغيل مسجَّل للنموذج المرن — اسحب للدوران، ومرّر للتكبير.')}
+                          ? 'Recorded playback of the soft-body model, drag to orbit, scroll to zoom.'
+                          : 'تشغيل مسجَّل للنموذج المرن، اسحب للدوران، ومرّر للتكبير.')}
                     </p>
                   </div>
                 )}
@@ -167,7 +167,7 @@ function JourneyDetail({ slug }) {
                     <figcaption>
                       {isEn ? m.poster.caption.en : m.poster.caption.ar}
                       <a href={m.poster.src} target="_blank" rel="noopener noreferrer">
-                        {isEn ? 'Open full size ↗' : 'فتح بالحجم الكامل ↗'}
+                        {isEn ? 'Open full size' : 'فتح بالحجم الكامل'}
                       </a>
                     </figcaption>
                   </figure>
@@ -176,7 +176,7 @@ function JourneyDetail({ slug }) {
                 {it.to && (
                   <div className="jd__links">
                     <a href={`/${lang}/${it.to}?from=about`}>
-                      {isEn ? 'View the full case study' : 'عرض دراسة الحالة الكاملة'}<span aria-hidden="true"> {isEn ? '→' : '←'}</span>
+                      {isEn ? 'View the full case study' : 'عرض دراسة الحالة الكاملة'}
                     </a>
                   </div>
                 )}
@@ -193,7 +193,7 @@ function JourneyDetail({ slug }) {
                   <div className="jd__links">
                     {m.links.map((l, j) => (
                       <a key={j} href={l.href} target="_blank" rel="noopener noreferrer">
-                        {isEn ? l.label.en : l.label.ar}<span aria-hidden="true"> ↗</span>
+                        {isEn ? l.label.en : l.label.ar}
                       </a>
                     ))}
                   </div>

@@ -33,11 +33,11 @@ const QUBITS = [
 
 const PILLARS = [
   {
-    en: { t: 'Disclosure-first evidence', d: 'Official issuer filings outrank market feeds, macro series, and news. News can move a disclosure-supported relationship — it can never create one.' },
+    en: { t: 'Disclosure-first evidence', d: 'Official issuer filings outrank market feeds, macro series, and news. News can move a disclosure-supported relationship, it can never create one.' },
     ar: { t: 'الإفصاح أولًا', d: 'الإفصاحات الرسمية للشركات تتقدّم على بيانات السوق والمؤشرات الكلية والأخبار. الأخبار تُحرّك علاقة مثبّتة بالإفصاح ولا تنشئها.' },
   },
   {
-    en: { t: 'Disclosure-anchored network', d: 'An edge between two firms exists only when a filing names the counterparty. Recent news then updates that edge — capped at ±20 points with a 30-day half-life.' },
+    en: { t: 'Disclosure-anchored network', d: 'An edge between two firms exists only when a filing names the counterparty. Recent news then updates that edge, capped at ±20 points with a 30-day half-life.' },
     ar: { t: 'شبكة مثبّتة بالإفصاح', d: 'لا تنشأ العلاقة بين شركتين إلا إذا ذكر الإفصاح الطرف الآخر. ثم تحدّثها الأخبار بحدٍّ أقصى ±٢٠ نقطة وعمرٍ نصفي ٣٠ يومًا.' },
   },
   {
@@ -59,18 +59,18 @@ const PILLARS = [
 ];
 
 const HIERARCHY = [
-  { en: 'Official issuer disclosures', ar: 'الإفصاحات الرسمية للشركات', role: { en: 'Company facts, named relationships, and disclosed risks — the primary source.', ar: 'حقائق الشركة والعلاقات المذكورة والمخاطر المُفصح عنها — المصدر الأساسي.' } },
+  { en: 'Official issuer disclosures', ar: 'الإفصاحات الرسمية للشركات', role: { en: 'Company facts, named relationships, and disclosed risks, the primary source.', ar: 'حقائق الشركة والعلاقات المذكورة والمخاطر المُفصح عنها، المصدر الأساسي.' } },
   { en: 'Market feeds', ar: 'بيانات السوق', role: { en: 'Traded prices, volume, dividends, and splits that filings can’t give at market frequency.', ar: 'الأسعار والأحجام والتوزيعات والتجزئات التي لا توفّرها الإفصاحات بتواتر السوق.' } },
-  { en: 'Official macro series', ar: 'السلاسل الكلية الرسمية', role: { en: 'GDP growth, inflation, and unemployment — with the release lag preserved.', ar: 'نمو الناتج والتضخم والبطالة — مع الحفاظ على تأخّر النشر.' } },
+  { en: 'Official macro series', ar: 'السلاسل الكلية الرسمية', role: { en: 'GDP growth, inflation, and unemployment, with the release lag preserved.', ar: 'نمو الناتج والتضخم والبطالة، مع الحفاظ على تأخّر النشر.' } },
   { en: 'Cited news', ar: 'الأخبار الموثّقة', role: { en: 'Recent event tone only. News can move a disclosed relationship, never create one.', ar: 'نبرة الأحداث الحديثة فقط. تُحرّك الأخبار علاقة مُفصحًا عنها ولا تنشئها أبدًا.' } },
 ];
 
 const STEPS = [
-  { en: 'Collect disclosure-first data — filings, market feeds, macro series, and cited news, each timestamped, with missing inputs left explicit.', ar: 'جمع البيانات بمبدأ الإفصاح أولًا — الإفصاحات وبيانات السوق والسلاسل الكلية والأخبار الموثّقة، كلٌّ بختمٍ زمني، مع إبقاء المدخلات الناقصة ظاهرة.' },
+  { en: 'Collect disclosure-first data: filings, market feeds, macro series, and cited news, each timestamped, with missing inputs left explicit.', ar: 'جمع البيانات بمبدأ الإفصاح أولًا: الإفصاحات وبيانات السوق والسلاسل الكلية والأخبار الموثّقة، كلٌّ بختمٍ زمني، مع إبقاء المدخلات الناقصة ظاهرة.' },
   { en: 'Build the company network only from relationships an official filing names, then let recent news nudge those edges (capped ±20, 30-day half-life).', ar: 'بناء شبكة الشركات فقط من العلاقات التي يذكرها إفصاح رسمي، ثم تحريك تلك الروابط بالأخبار الحديثة (بحدٍّ ±٢٠ وعمرٍ نصفي ٣٠ يومًا).' },
   { en: 'Encode ten point-in-time factors into a 10-qubit feature map and measure similarity with a quantum fidelity kernel.', ar: 'ترميز عشرة عوامل مثبّتة زمنيًا في خريطة سمات بعشرة كيوبتات، وقياس التشابه بنواة إخلاص كمّية.' },
   { en: 'Turn similarity into a forecast with benchmark-weighted kernel-ridge regression, fit walk-forward on non-overlapping windows.', ar: 'تحويل التشابه إلى تنبؤ عبر انحدار ريدج نووي مُرجّح بالمؤشر، مُقدَّر تقدّميًا على نوافذ غير متداخلة.' },
-  { en: 'Wrap it in a wild-cluster bootstrap for an uncertainty band, then classify — with liquidity, coverage, and tail-risk gates holding veto power.', ar: 'تغليفه بـ bootstrap عنقودي لنطاق عدم يقين، ثم التصنيف — مع بوابات السيولة والتغطية ومخاطر الذيل التي تملك حق النقض.' },
+  { en: 'Wrap it in a wild-cluster bootstrap for an uncertainty band, then classify, with liquidity, coverage, and tail-risk gates holding veto power.', ar: 'تغليفه بـ bootstrap عنقودي لنطاق عدم يقين، ثم التصنيف، مع بوابات السيولة والتغطية ومخاطر الذيل التي تملك حق النقض.' },
 ];
 
 const OUTCOMES = [
@@ -83,20 +83,20 @@ const OUTCOMES = [
 
 const METHOD = [
   {
-    h: { en: '1 · The target', ar: '١ · الهدف' },
-    p: { en: 'It forecasts the net benchmark-relative return over a 20- or 252-session horizon — the stock’s return, minus the benchmark’s, minus estimated transaction costs.', ar: 'يتنبّأ بالعائد الصافي النسبي مقابل المؤشر على أفق ٢٠ أو ٢٥٢ جلسة — عائد السهم ناقص عائد المؤشر ناقص تكاليف التداول المقدّرة.' },
+    h: { en: '1. The target', ar: '١. الهدف' },
+    p: { en: 'It forecasts the net benchmark-relative return over a 20- or 252-session horizon: the stock’s return, minus the benchmark’s, minus estimated transaction costs.', ar: 'يتنبّأ بالعائد الصافي النسبي مقابل المؤشر على أفق ٢٠ أو ٢٥٢ جلسة، عائد السهم ناقص عائد المؤشر ناقص تكاليف التداول المقدّرة.' },
     eq: ['\\mathrm{NXR}^{(h)}_{i,t} \\;=\\; R_{i,\\,t\\to t+h} \\;-\\; R_{b,\\,t\\to t+h} \\;-\\; \\mathrm{TC}^{(h)}_{i,t}, \\qquad h \\in \\{20,\\,252\\}\\ \\text{sessions}'],
   },
   {
-    h: { en: '2 · Disclosure-anchored network score', ar: '٢ · درجة الشبكة المثبّتة بالإفصاح' },
-    p: { en: 'Each related-company event is weighted by relationship strength r, classifier confidence c, source quality q, and a 30-day time decay. Directions d ∈ {−1,0,1} and tones T (0–100) are pooled, then squashed to a 0–100 shift capped at ±20 points around neutral (50).', ar: 'يُوزَن كل حدث لشركة مرتبطة بقوة العلاقة r وثقة المصنّف c وجودة المصدر q وتضاؤل زمني ٣٠ يومًا. تُجمع الاتجاهات d ∈ {−١،٠،١} والنبرات T (٠–١٠٠)، ثم تُضغط إلى إزاحة ٠–١٠٠ بحدٍّ ±٢٠ حول الحياد (٥٠).' },
+    h: { en: '2. Disclosure-anchored network score', ar: '٢. درجة الشبكة المثبّتة بالإفصاح' },
+    p: { en: 'Each related-company event is weighted by relationship strength r, classifier confidence c, source quality q, and a 30-day time decay. Directions d ∈ {−1,0,1} and tones T (0-100) are pooled, then squashed to a 0-100 shift capped at ±20 points around neutral (50).', ar: 'يُوزَن كل حدث لشركة مرتبطة بقوة العلاقة r وثقة المصنّف c وجودة المصدر q وتضاؤل زمني ٣٠ يومًا. تُجمع الاتجاهات d ∈ {−١،٠،١} والنبرات T (٠-١٠٠)، ثم تُضغط إلى إزاحة ٠-١٠٠ بحدٍّ ±٢٠ حول الحياد (٥٠).' },
     eq: [
       'w_e \\;=\\; r_e\\, c_e\\, q_e\\; e^{-\\ln 2 \\,\\cdot\\, a_e / 30}',
       'N_{i,t} \\;=\\; \\operatorname{clip}\\!\\left[\\, 50 + \\frac{20\\sum_e w_e\\, d_e\\,(T_e - 50)}{50\\sum_e w_e},\\ \\ 0,\\ \\ 100 \\right]',
     ],
   },
   {
-    h: { en: '3 · Quantum feature map & fidelity kernel', ar: '٣ · خريطة السمات الكمّية ونواة الإخلاص' },
+    h: { en: '3. Quantum feature map & fidelity kernel', ar: '٣. خريطة السمات الكمّية ونواة الإخلاص' },
     p: { en: 'The ten factors are standardized, clipped to [−3,3], turned into rotation angles, and loaded into a 10-qubit circuit (Hadamard + data-reuploading Ry/Rz + ring-connected Rzz). Similarity between two observations is the squared overlap of their quantum states.', ar: 'تُوحّد العوامل العشرة وتُقصّ إلى [−٣،٣] وتُحوّل إلى زوايا دوران وتُحمّل في دائرة بعشرة كيوبتات (Hadamard + إعادة رفع Ry/Rz + Rzz حلقي). والتشابه بين مشاهدتين هو مربّع تداخل حالتيهما الكمّيتين.' },
     eq: [
       '\\theta \\;=\\; \\tfrac{\\pi}{3}\\, \\operatorname{clip}\\!\\left( \\frac{x - \\mu}{s},\\, -3,\\, 3 \\right)',
@@ -104,18 +104,18 @@ const METHOD = [
     ],
   },
   {
-    h: { en: '4 · From similarity to a forecast', ar: '٤ · من التشابه إلى تنبؤ' },
+    h: { en: '4. From similarity to a forecast', ar: '٤. من التشابه إلى تنبؤ' },
     p: { en: 'A benchmark-weighted kernel-ridge regression (review penalty λ = 1e−3) maps the vector of kernel similarities to a predicted net-excess return. The quantum circuit only builds the kernel; the regression, risk gates, and governance stay classical.', ar: 'انحدار ريدج نووي مُرجّح بالمؤشر (عقوبة λ = ١e−٣) يربط متجه أوجه التشابه بعائد صافٍ متوقّع. تبني الدائرة الكمّية النواة فقط؛ أما الانحدار وبوابات المخاطر والحوكمة فتبقى كلاسيكية.' },
     eq: ['\\hat f(x) \\;=\\; \\hat\\beta_0 \\;+\\; k(x)^{\\top}\\hat\\beta'],
   },
   {
-    h: { en: '5 · Uncertainty & the decision bound', ar: '٥ · عدم اليقين وحدّ القرار' },
-    p: { en: 'A full-pipeline wild-cluster bootstrap re-fits the model many times to build a forecast distribution. The decision statistic is its 5th-percentile lower bound — not a single point estimate.', ar: 'يعيد bootstrap عنقودي لكامل المسار تقدير النموذج مرارًا لبناء توزيع تنبؤ. وإحصاء القرار هو الحد الأدنى عند المئين الخامس — لا تقديرًا نقطيًا واحدًا.' },
+    h: { en: '5. Uncertainty & the decision bound', ar: '٥. عدم اليقين وحدّ القرار' },
+    p: { en: 'A full-pipeline wild-cluster bootstrap re-fits the model many times to build a forecast distribution. The decision statistic is its 5th-percentile lower bound, not a single point estimate.', ar: 'يعيد bootstrap عنقودي لكامل المسار تقدير النموذج مرارًا لبناء توزيع تنبؤ. وإحصاء القرار هو الحد الأدنى عند المئين الخامس، لا تقديرًا نقطيًا واحدًا.' },
     eq: ['L^{(h)}_{i,t} \\;=\\; Q_{0.05}\\bigl\\{ \\widehat{\\mathrm{NXR}}_{1},\\, \\dots,\\, \\widehat{\\mathrm{NXR}}_{B} \\bigr\\}'],
   },
   {
-    h: { en: '6 · Classification hurdles', ar: '٦ · عتبات التصنيف' },
-    p: { en: 'The lower bound must clear a hurdle — 0.5% for the 20-session horizon, 3.0% for the 252-session horizon. A −8.0% expected-shortfall veto, plus liquidity and coverage gates, can override a pass. The visible 0–100 figure is a qualitative display index, never the fitted return.', ar: 'يجب أن يتجاوز الحد الأدنى عتبة — ٠٫٥٪ لأفق ٢٠ جلسة و٣٫٠٪ لأفق ٢٥٢ جلسة. ويمكن لعتبة عجز متوقع −٨٫٠٪، مع بوابتي السيولة والتغطية، أن تنقض التجاوز. والرقم الظاهر ٠–١٠٠ مؤشر عرض وصفي، وليس العائد المُقدَّر أبدًا.' },
+    h: { en: '6. Classification hurdles', ar: '٦. عتبات التصنيف' },
+    p: { en: 'The lower bound must clear a hurdle, 0.5% for the 20-session horizon, 3.0% for the 252-session horizon. A −8.0% expected-shortfall veto, plus liquidity and coverage gates, can override a pass. The visible 0-100 figure is a qualitative display index, never the fitted return.', ar: 'يجب أن يتجاوز الحد الأدنى عتبة، ٠٫٥٪ لأفق ٢٠ جلسة و٣٫٠٪ لأفق ٢٥٢ جلسة. ويمكن لعتبة عجز متوقع −٨٫٠٪، مع بوابتي السيولة والتغطية، أن تنقض التجاوز. والرقم الظاهر ٠-١٠٠ مؤشر عرض وصفي، وليس العائد المُقدَّر أبدًا.' },
   },
 ];
 
@@ -132,8 +132,9 @@ export default function AshomShowcase() {
         .ashom__hero { margin-inline: calc(50% - 50vw); margin-bottom: clamp(24px, 4vh, 44px); }
         .ashom__hero img { display: block; width: 100vw; height: auto; }
         .ashom__eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 700;
-          letter-spacing: .08em; text-transform: uppercase; color: var(--accent);
+          letter-spacing:0; color: var(--accent);
           border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); border-radius: 999px; padding: 6px 13px; }
+        .ashom__status { display: flex; align-items: center; gap: 8px; margin: 14px 0 0; font-size: 14px; color: var(--muted); }
         .ashom__dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px 1px var(--accent); }
         .ashom__title { margin: 18px 0 6px; font-size: clamp(26px, 4.4vw, 42px); font-weight: 700; line-height: 1.12; letter-spacing: -.01em; color: var(--ink); }
         .ashom__sub { margin: 0 0 18px; font-size: clamp(16px, 2.2vw, 20px); font-weight: 300; color: var(--accent); }
@@ -143,7 +144,7 @@ export default function AshomShowcase() {
         .ashom__card h3 { margin: 0 0 8px; font-size: 16.5px; font-weight: 600; color: var(--ink); }
         .ashom__card p { margin: 0; font-size: 14px; line-height: 1.6; color: var(--muted); }
         .ashom__qsec { margin: 34px 0 0; }
-        .ashom__qhead { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 0 0 12px; }
+        .ashom__qhead { font-size: 13px; letter-spacing:0; color: var(--muted); margin: 0 0 12px; }
         .ashom__qubits { display: flex; flex-wrap: wrap; gap: 9px; }
         .ashom__qubit { display: inline-flex; align-items: center; gap: 8px; background: color-mix(in srgb, var(--accent) 9%, transparent);
           border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent); border-radius: 999px; padding: 7px 13px; font-size: 13px; color: var(--ink); }
@@ -204,22 +205,22 @@ export default function AshomShowcase() {
       `}</style>
 
       <div className="ashom__hero">
-        <img src="/images/ashom-hero-v2.png" alt={ar ? 'أسهم ١ — نموذج الأسهم الكمّي' : 'Ashom 1 — Quantum Equity Model'} />
+        <img src="/images/ashom-hero-v2.png" alt={ar ? 'أسهم ١: نموذج الأسهم الكمّي' : 'Ashom 1: Quantum Equity Model'} />
       </div>
 
-      <span className="ashom__eyebrow"><span className="ashom__dot" aria-hidden="true" />
-        {ar ? 'مشروع بحثي مستقل · قيد التطوير' : 'Independent research project · in progress'}
-      </span>
       <h1 id="ashom-title" className="ashom__title">
-        {ar ? 'أسهم ١ — نموذج الأسهم الكمّي' : 'Ashom 1 — Quantum Equity Model'}
+        {ar ? 'أسهم ١: نموذج الأسهم الكمّي' : 'Ashom 1: Quantum Equity Model'}
       </h1>
       <p className="ashom__sub">
-        {ar ? 'إطار هجين كمّي–اقتصادي لتصنيف الأسهم' : 'A hybrid quantum–econometric stock-classification framework'}
+        {ar ? 'إطار هجين كمّي-اقتصادي لتصنيف الأسهم' : 'A hybrid quantum-econometric stock-classification framework'}
+      </p>
+      <p className="ashom__status" role="status"><span className="ashom__dot" aria-hidden="true" />
+        {ar ? 'مشروع بحثي مستقل، قيد التطوير' : 'Independent research project, in progress'}
       </p>
       <p className="ashom__abstract">
         {ar
-          ? 'إطار هجين كمّي–كلاسيكي يتنبّأ بالعوائد الصافية النسبية مقابل المؤشر على المديين القصير والطويل. الإفصاحات الرسمية للشركات هي المصدر الأساسي؛ والأخبار قد تُحدّث حالة علاقة مثبّتة بالإفصاح لكنها لا تنشئها. تقيس خريطة سمات بعشرة كيوبتات التشابه غير الخطي، ويحوّل انحدار ريدج نووي مُرجّح بالمؤشر ذلك التشابه إلى تنبؤات، مقيّدة ببوابات السيولة والتغطية ومخاطر الذيل. ولا يُدّعى أي تفوّق كمّي ما لم تتغلّب اختبارات تقدّمية مغلقة على نماذج كلاسيكية مُسجّلة مسبقًا بعد التكاليف.'
-          : 'A hybrid quantum-classical framework that forecasts short- and long-horizon net benchmark-relative returns. Official issuer disclosures are the primary source; news may update the state of a disclosure-supported relationship but can never create it. A ten-qubit feature map measures nonlinear similarity, and a benchmark-weighted kernel-ridge regression turns that similarity into forecasts — gated by liquidity, coverage, and tail-risk. No quantum advantage is claimed unless sealed walk-forward tests beat preregistered classical models after costs.'}
+          ? 'إطار هجين كمّي-كلاسيكي يتنبّأ بالعوائد الصافية النسبية مقابل المؤشر على المديين القصير والطويل. الإفصاحات الرسمية للشركات هي المصدر الأساسي؛ والأخبار قد تُحدّث حالة علاقة مثبّتة بالإفصاح لكنها لا تنشئها. تقيس خريطة سمات بعشرة كيوبتات التشابه غير الخطي، ويحوّل انحدار ريدج نووي مُرجّح بالمؤشر ذلك التشابه إلى تنبؤات، مقيّدة ببوابات السيولة والتغطية ومخاطر الذيل. ولا يُدّعى أي تفوّق كمّي ما لم تتغلّب اختبارات تقدّمية مغلقة على نماذج كلاسيكية مُسجّلة مسبقًا بعد التكاليف.'
+          : 'A hybrid quantum-classical framework that forecasts short- and long-horizon net benchmark-relative returns. Official issuer disclosures are the primary source; news may update the state of a disclosure-supported relationship but can never create it. A ten-qubit feature map measures nonlinear similarity, and a benchmark-weighted kernel-ridge regression turns that similarity into forecasts: gated by liquidity, coverage, and tail-risk. No quantum advantage is claimed unless sealed walk-forward tests beat preregistered classical models after costs.'}
       </p>
 
       <div className="ashom__grid">
@@ -232,7 +233,7 @@ export default function AshomShowcase() {
       </div>
 
       <div className="ashom__qsec">
-        <p className="ashom__qhead">{ar ? 'متجه السمات — عشرة كيوبتات' : 'Feature vector — ten qubits'}</p>
+        <p className="ashom__qhead">{ar ? 'متجه السمات، عشرة كيوبتات' : 'Feature vector, ten qubits'}</p>
         <div className="ashom__qubits">
           {QUBITS.map((q, i) => (
             <span className="ashom__qubit" key={i}><b>{ar ? toArabicDigits(i + 1) : i + 1}</b>{pick(q)}</span>
@@ -260,7 +261,7 @@ export default function AshomShowcase() {
         </div>
       </div>
 
-      <h2 className="ashom__h2">{ar ? 'المنهجية — كيف تُبنى الدرجة' : 'Methodology — how the score is built'}</h2>
+      <h2 className="ashom__h2">{ar ? 'المنهجية، كيف تُبنى الدرجة' : 'Methodology, how the score is built'}</h2>
       <ol className="ashom__method">
         {METHOD.map((m, i) => (
           <li key={i}>
@@ -290,17 +291,17 @@ export default function AshomShowcase() {
       </p>
       <p className="ashom__abstract" style={{ marginTop: 12 }}>
         {ar
-          ? 'الخطة: استبدال المصادر المؤقتة ببيانات مثبّتة زمنيًا ومرخَّصة، وتثبيت معاملات النموذج، وإضافة أثر عدم اليقين الكامل، وتقليل الاعتماد على نموذج لغوي عام في طبقة الأخبار عبر مكوّنات مخصّصة. وتشغيل دائرة كمّية ليس دليلًا على تفوّق كمّي — لا يُحتسب ذلك إلا بعد أن تتغلّب اختبارات مغلقة على النماذج الكلاسيكية بعد التكاليف.'
-          : 'The plan: replace the ad-hoc feeds with a frozen point-in-time, licensed panel; fit and freeze the model coefficients; add the full uncertainty artifact; and reduce reliance on a general LLM for the news layer with purpose-built components. Running a quantum circuit is not evidence of quantum advantage — that only counts once sealed tests beat the classical baselines after costs.'}
+          ? 'الخطة: استبدال المصادر المؤقتة ببيانات مثبّتة زمنيًا ومرخَّصة، وتثبيت معاملات النموذج، وإضافة أثر عدم اليقين الكامل، وتقليل الاعتماد على نموذج لغوي عام في طبقة الأخبار عبر مكوّنات مخصّصة. وتشغيل دائرة كمّية ليس دليلًا على تفوّق كمّي، لا يُحتسب ذلك إلا بعد أن تتغلّب اختبارات مغلقة على النماذج الكلاسيكية بعد التكاليف.'
+          : 'The plan: replace the ad-hoc feeds with a frozen point-in-time, licensed panel; fit and freeze the model coefficients; add the full uncertainty artifact; and reduce reliance on a general LLM for the news layer with purpose-built components. Running a quantum circuit is not evidence of quantum advantage, that only counts once sealed tests beat the classical baselines after costs.'}
       </p>
 
       {/* Provenance kept as fine print, not a headline feature. */}
       <p className="ashom__fine">
         {ar
-          ? 'إثبات الأسبقية: وُثِّقت ورقة العمل تشفيريًا (RFC 3161 · freetsa.org) في '
-          : 'Provenance: the working paper was cryptographically timestamped (RFC 3161 · freetsa.org) on '}
+          ? 'إثبات الأسبقية: وُثِّقت ورقة العمل تشفيريًا (RFC 3161، freetsa.org) في '
+          : 'Provenance: the working paper was cryptographically timestamped (RFC 3161, freetsa.org) on '}
         {ar ? PAPER.stampedAr : PAPER.stampedEn}. SHA-256 <code title={PAPER.sha256}>{PAPER.sha256.slice(0, 8)}…{PAPER.sha256.slice(-8)}</code>.{' '}
-        <a href={PAPER.url} target="_blank" rel="noreferrer">{ar ? 'الورقة (PDF)' : 'paper (PDF)'}</a> · <a href={PAPER.tsr} target="_blank" rel="noreferrer">{ar ? 'رمز الختم' : 'token'}</a> ·{' '}
+        <a href={PAPER.url} target="_blank" rel="noreferrer">{ar ? 'الورقة (PDF)' : 'paper (PDF)'}</a>, <a href={PAPER.tsr} target="_blank" rel="noreferrer">{ar ? 'رمز الختم' : 'token'}</a> ·{' '}
         <details>
           <summary>{ar ? 'التحقق' : 'verify'}</summary>
           <pre>{`# needs the token + freetsa certs (in /docs)

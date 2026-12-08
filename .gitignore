@@ -31,3 +31,16 @@ public/.htaccess
 *.njsproj
 *.sln
 *.sw?
+
+# Local Worker secrets for `wrangler dev`
+.dev.vars
+.wrangler/
+
+# Phone version of Rafeeq (web export of rafeeq-app/, built by npm run build:phone)
+public/rafeeq-app/
+
+# Build output of the standalone Rafeeq bundle (vite.rafeeq.config.js)
+dist-rafeeq/
+
+# Private recon notes from the real Safeer portal; not for a public repo
+safeer-cover/

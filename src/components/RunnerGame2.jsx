@@ -317,7 +317,7 @@ function RunnerGame2() {
     areaLabel: 'لعبة مصغّرة اختيارية: العدّاء. اضغط مسافة أو Enter أو انقر للبدء والقفز.',
   } : {
     prestartTitle: 'Great things take time',
-    prestartSub: isTouch ? 'Psst — tap to play' : 'Psst, in the meantime try pressing space',
+    prestartSub: isTouch ? 'Psst, tap to play' : 'Psst, in the meantime try pressing space',
     score: 'Score',
     highScore: 'Best',
     gameOver: 'Game Over',

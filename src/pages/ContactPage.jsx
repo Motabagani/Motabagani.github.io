@@ -1,5 +1,4 @@
 import { useState, useRef } from 'react';
-import TopBar from '../components/TopBar';
 import { useLanguage } from '../LanguageContext';
 import { sendMessage } from '../api';
 
@@ -107,7 +106,6 @@ function ContactPage() {
 
   return (
     <>
-      <TopBar />
       <main id="main-content" tabIndex={-1}>
         <div className="breadcrumb">
           <a href={`/${lang}`}>{ar ? 'الرئيسية' : 'Home'}</a>
@@ -119,7 +117,7 @@ function ContactPage() {
           <h1>{c.title}</h1>
           <p className="deck">{c.deck}</p>
           <p className="deck" style={{ marginTop: 6 }}>
-            <a href={`/${lang}/track`}>{ar ? 'تتبّع طلبًا موجودًا ←' : 'Track an existing request →'}</a>
+            <a href={`/${lang}/track`}>{ar ? 'تتبّع طلبًا موجودًا' : 'Track an existing request'}</a>
           </p>
         </header>
 
@@ -135,7 +133,7 @@ function ContactPage() {
                   </a>
                   {' '}
                   <span style={{ color: 'var(--muted)', fontSize: 13 }}>
-                    {ar ? '(تحقّق ببريدك الإلكتروني، وسيصلك ردّي عليه)' : '(verify with your email — my reply will also be sent there)'}
+                    {ar ? '(تحقّق ببريدك الإلكتروني، وسيصلك ردّي عليه)' : '(verify with your email, my reply will also be sent there)'}
                   </span>
                 </p>
               )}

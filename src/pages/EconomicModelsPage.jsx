@@ -1,4 +1,3 @@
-import TopBar from '../components/TopBar';
 import ProjectCard from '../components/ProjectCard';
 import { useLanguage } from '../LanguageContext';
 import { economicProjects } from '../data/economicProjects';
@@ -10,7 +9,6 @@ function EconomicModelsPage() {
 
   return (
     <>
-      <TopBar />
       <main id="main-content" tabIndex={-1}>
         <div className="breadcrumb">
           <a href={`/${lang}`}>{ar ? 'الرئيسية' : 'Home'}</a>

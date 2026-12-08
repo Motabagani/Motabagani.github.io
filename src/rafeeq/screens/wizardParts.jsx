@@ -17,7 +17,7 @@ export function Chevrons({ steps, current, maxReached, onGo, lang, t }) {
   );
 }
 
-export function WizardNav({ t, isFirst, isLast, onBack, onSave, onNext }) {
+export function WizardNav({ t, isFirst, isLast, onBack, onSave, onNext, submitKey = "phase.submit" }) {
   return (
     <div className="rq-wnav">
       {!isFirst ? (
@@ -26,7 +26,7 @@ export function WizardNav({ t, isFirst, isLast, onBack, onSave, onNext }) {
       <span className="grow" />
       <button type="button" className="rq-btn rq-ghost" onClick={onSave}>{t("phase.save")}</button>
       <button type="button" className="rq-btn rq-primary" onClick={onNext}>
-        {isLast ? t("phase.submit") : t("phase.next")}<Icon d={isLast ? IC.check : IC.next} dir={!isLast} />
+        {isLast ? t(submitKey) : t("phase.next")}<Icon d={isLast ? IC.check : IC.next} dir={!isLast} />
       </button>
     </div>
   );

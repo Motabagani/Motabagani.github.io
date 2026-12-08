@@ -3,6 +3,7 @@
 
 import { PhaseWizard } from '../screens/PhaseWizard.jsx';
 import { navigate } from '../../lib/router';
+import { goBack, backLabel } from '../lib/nav.js';
 import { PHASES } from '../phases/registry.js';
 import { useRafeeq } from '../RafeeqContext.jsx';
 
@@ -22,12 +23,13 @@ export default function PhaseShell({ phaseId }) {
       t={t} lang={lang} user={user}
       phase={phase}
       phaseRef={refs[phaseId]}
-      phaseData={data[phaseId]}
+      phaseData={data[phaseId] || {}}
       setPhaseData={setPhaseData(phaseId)}
       status={statuses[phaseId]}
       onSubmit={() => submitPhase(phaseId)}
       onApprove={() => { approvePhase(phaseId); goHome(); }}
-      onHome={goHome}
+      onHome={() => goBack(lang, '')}
+      backLabel={backLabel(lang, t, '')}
       toast={toast}
       ctx={wizardCtx}
     />

@@ -6,15 +6,21 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "dev:rafeeq": "vite --config vite.rafeeq.config.js",
+    "build:rafeeq": "vite build --config vite.rafeeq.config.js",
     "lint": "eslint .",
     "preview": "vite preview",
-    "deploy": "npm run build && wrangler deploy",
+    "deploy": "npm run build:phone && npm run build && wrangler deploy",
     "db:schema": "wrangler d1 execute portfolio-messages --remote --file worker/schema.sql",
-    "db:schema:local": "wrangler d1 execute portfolio-messages --local --file worker/schema.sql"
+    "db:schema:local": "wrangler d1 execute portfolio-messages --local --file worker/schema.sql",
+    "build:phone": "cd rafeeq-app && CI=1 npx expo export --platform web --output-dir ../public/rafeeq-app"
   },
   "dependencies": {
     "jspdf": "^4.2.1",
+    "jsqr": "^1.4.0",
     "katex": "^0.18.7",
+    "mta-subway-bullets": "1.1.0",
+    "qrcode-generator": "^2.0.4",
     "react": "^19.2.6",
     "react-dom": "^19.2.6",
     "three": "^0.185.1"

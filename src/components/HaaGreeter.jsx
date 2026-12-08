@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLanguage } from '../LanguageContext';
+import { navigate } from '../lib/router';
 import { sendMessage } from '../api';
 
 /* Haa — a Clippy-style greeter.
@@ -43,8 +44,6 @@ function HaaGreeter() {
   const [note, setNote] = useState('');
   const [ticket, setTicket] = useState('');
   const [localDate, setLocalDate] = useState('');
-  const [emailInput, setEmailInput] = useState('');
-  const [emailState, setEmailState] = useState('idle'); // idle | sending | sent | error
   const [error, setError] = useState('');
   const [hp, setHp] = useState(''); // honeypot — must stay empty
   const areaRef = useRef(null);
@@ -55,7 +54,7 @@ function HaaGreeter() {
         line: 'عسى كل شيء جايز لك، وإن احتجت شيء حاضرين',
         feedback: 'عندي ملاحظة',
         dismiss: 'شكراً، أتصفّح فقط',
-        prompt: 'قل لي رأيك — أي شيء لاحظته أو تتمنى تغييره.',
+        prompt: 'قل لي رأيك، أي شيء لاحظته أو تتمنى تغييره.',
         placeholder: 'اكتب ملاحظتك هنا…',
         send: 'أرسل',
         sending: 'جارٍ الإرسال…',
@@ -63,10 +62,10 @@ function HaaGreeter() {
         thanks: 'شكراً لك! وصلتني ملاحظتك.',
         errNet: 'تعذّر الإرسال. تحقق من اتصالك وحاول مرة أخرى.',
         errShort: 'اكتب شوي أكثر.',
-        errRate: 'رسائل كثيرة الحين — حاول بعد شوي.',
+        errRate: 'رسائل كثيرة الحين، حاول بعد شوي.',
         errGen: 'صار خطأ ما. حاول مرة أخرى.',
         close: 'إغلاق',
-        aria: 'ها — ترحيب وملاحظات',
+        aria: 'ها، ترحيب وملاحظات',
         reopen: 'افتح «ها»',
       }
     : {
@@ -74,7 +73,7 @@ function HaaGreeter() {
         line: 'Hope you are enjoying the portfolio. Need anything?',
         feedback: 'I have feedback',
         dismiss: 'No thanks, just looking',
-        prompt: 'Tell me what you think — anything you noticed or would change.',
+        prompt: 'Tell me what you think, anything you noticed or would change.',
         placeholder: 'Type your feedback here…',
         send: 'Send',
         sending: 'Sending…',
@@ -82,10 +81,10 @@ function HaaGreeter() {
         thanks: 'Thank you! Your feedback reached me.',
         errNet: "Couldn't send. Check your connection and try again.",
         errShort: 'Please write a little more.',
-        errRate: 'Too many messages just now — try again in a bit.',
+        errRate: 'Too many messages just now, try again in a bit.',
         errGen: 'Something went wrong. Please try again.',
         close: 'Close',
-        aria: 'Haa — greeting and feedback',
+        aria: 'Haa, greeting and feedback',
         reopen: 'Open Haa',
       };
 
@@ -152,8 +151,11 @@ function HaaGreeter() {
         localDate: today,
         website: hp, // honeypot
       });
-      setTicket((data && data.ticket) || '');
+      const tk = (data && data.ticket) || '';
+      setTicket(tk);
       setLocalDate(today);
+      // Stash the verifier so the tracking button can open the status directly.
+      if (tk) { try { sessionStorage.setItem('trk:' + tk, today); } catch { /* ignore */ } }
       setStage('thanks');
       remember();
     } catch (e) {
@@ -267,54 +269,21 @@ function HaaGreeter() {
                 </p>
                 <p style={{ margin: '0 0 10px', fontSize: 12.5, opacity: 0.85 }}>
                   {ar
-                    ? 'احتفظ برقم التذكرة والتاريخ لتتبّع ملاحظتك — أو أرسلهما إلى بريدك (رسالة واحدة من feedback@motabagani.com، ولا يُحفظ بريدك).'
-                    : 'Keep your ticket and date to track it — or have them emailed to you (a one-time message from feedback@motabagani.com; your email isn’t stored).'}
+                    ? 'احتفظ برقم التذكرة والتاريخ لتتبّع ملاحظتك لاحقًا.'
+                    : 'Keep your ticket and date to track it later.'}
                 </p>
-                <a href={`/${lang}/track?id=${encodeURIComponent(ticket)}`}>
-                  {ar ? 'صفحة التتبّع' : 'Open the tracking page'}
-                </a>
-
-                {emailState === 'sent' ? (
-                  <p style={{ marginTop: 10, color: '#7fd6a3', fontSize: 13 }}>
-                    {ar ? '📧 أُرسلت التذكرة إلى بريدك.' : '📧 Ticket emailed.'}
-                  </p>
-                ) : (
-                  <form
-                    onSubmit={async (e) => {
-                      e.preventDefault();
-                      const to = emailInput.trim();
-                      if (!to) return;
-                      setEmailState('sending');
-                      try {
-                        const res = await fetch('/api/emailticket', {
-                          method: 'POST', headers: { 'Content-Type': 'application/json' },
-                          body: JSON.stringify({ ticket, email: to }),
-                        });
-                        setEmailState(res.ok ? 'sent' : 'error');
-                      } catch { setEmailState('error'); }
-                    }}
-                    style={{ display: 'flex', gap: 6, marginTop: 10, flexWrap: 'wrap' }}
-                  >
-                    <input
-                      type="email" value={emailInput} onChange={(e) => setEmailInput(e.target.value)}
-                      placeholder={ar ? 'بريدك (اختياري)' : 'your email (optional)'} dir="ltr"
-                      style={{ flex: '1 1 160px', minWidth: 0, background: 'rgba(255,255,255,.08)', color: '#fff',
-                        border: '1px solid rgba(255,255,255,.2)', borderRadius: 8, padding: '8px 10px', font: 'inherit', fontSize: 13 }}
-                    />
-                    <button className="haa-btn" type="submit" disabled={emailState === 'sending' || !emailInput.trim()}>
-                      {emailState === 'sending' ? (ar ? '…' : '…') : (ar ? 'أرسل التذكرة' : 'Email it')}
-                    </button>
-                    {emailState === 'error' && (
-                      <span style={{ flexBasis: '100%', color: '#ff9a9a', fontSize: 12 }}>
-                        {ar ? 'تعذّر الإرسال الآن — احتفظ برقم التذكرة.' : 'Couldn’t send right now — please keep your ticket.'}
-                      </span>
-                    )}
-                  </form>
-                )}
               </div>
             )}
-            <div className="haa-actions">
-              <button className="haa-btn haa-btn--primary" onClick={close}>
+            <div className="haa-actions" style={ar ? { flexDirection: 'row-reverse' } : undefined}>
+              {ticket && (
+                <button
+                  className="haa-btn haa-btn--primary"
+                  onClick={() => { remember(); setStage('minimized'); navigate(`/${lang}/track/status?id=${encodeURIComponent(ticket)}`); }}
+                >
+                  {ar ? 'تتبّع ملاحظتي' : 'Track my feedback'}
+                </button>
+              )}
+              <button className="haa-btn" onClick={close}>
                 {t.close}
               </button>
             </div>

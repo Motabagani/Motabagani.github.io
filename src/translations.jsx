@@ -20,7 +20,7 @@ export const translations = {
     // Hero — keep these as plain strings here; if you want <em> emphasis,
     // we can switch to JSX variants later. Starting simple.
     hero: {
-      eyebrow: 'Portfolio · Est. 2026',
+      eyebrow: 'Portfolio, Est. 2026',
       heroes: [
         {
          h1: <>Is this another boring portfolio? <em>NO.</em></>,
@@ -28,7 +28,7 @@ export const translations = {
         },
         {
           h1: <> A jack of many trades and a master of <em>ALL.</em></>,
-          lede: 'An NYU student building things across disciplines — Java systems, economic models, and graphic design',
+          lede: 'An NYU student building things across disciplines: Java systems, economic models, and graphic design',
         },
         {
           h1: "I'm Hashim. I write code, models, and design.",
@@ -46,19 +46,19 @@ export const translations = {
 
     // About
     about: {
-      bio1: "I'm an NYU student working at the intersection of software, economics, and graphic design.",
-      bio2: 'I care about craft, clarity, and making work that matters across disciplines.',
+      bio1: "I'm an NYU student. I build web apps and systems, run econometric models, and design brand identities.",
+      bio2: 'I like projects that force the engineering side and the design side to agree.',
       meta: {
         based: 'Based',
-        basedValue: 'Riyadh ↔ New York',
+        basedValue: 'Riyadh and New York',
         currently: 'Currently',
         currentlyValue: 'NYU',
         tools: 'Tools',
-        toolsValue: 'Code, models, design',
+        toolsValue: 'C, Java, Python, R, React',
         elsewhere: 'Elsewhere',
       },
       resumeCta: 'Explore my interactive résumé',
-      resumeBlurb: 'A clickable timeline of where I’ve studied, built, and competed — from Riyadh to New York.',
+      resumeBlurb: 'A clickable timeline of where I’ve studied, built, and competed, from Riyadh to New York.',
     },
 
     // Legal
@@ -82,11 +82,11 @@ export const translations = {
       messagePlaceholder: 'What’s on your mind?',
       send: 'Send message',
       sending: 'Sending…',
-      success: 'Thanks — your message has been sent. I’ll get back to you.',
+      success: 'Thanks, your message has been sent. I’ll get back to you.',
       errNet: 'Couldn’t send. Check your connection and try again.',
       errEmail: 'That email address looks invalid.',
       errShort: 'Please write a slightly longer message.',
-      errRate: 'Too many messages just now — please try again in a bit.',
+      errRate: 'Too many messages just now, please try again in a bit.',
       errGen: 'Something went wrong. Please try again.',
       required: 'Please fill in your name, email, and a message.',
       another: 'Send another',
@@ -115,7 +115,7 @@ export const translations = {
     },
 
     hero: {
-      eyebrow: 'بورتفوليو · ٢٠٢٦',
+      eyebrow: 'بورتفوليو، ٢٠٢٦',
       heroes: [
         {
            h1: <>«يا ليل طالب حاسب ثاني؟» <em>لا.</em></>,
@@ -123,11 +123,11 @@ export const translations = {
         },
         {
           h1: 'برمجة، واقتصاد، وتصميم جرافيكي.',
-          lede: 'طالب في جامعة نيويورك يبني أشياء عبر تخصصات متعددة — أنظمة جافا، ونماذج اقتصادية، وتصميم جرافيكي.',
+          lede: 'طالب في جامعة نيويورك يبني أشياء عبر تخصصات متعددة: أنظمة جافا، ونماذج اقتصادية، وتصميم جرافيكي.',
         },
         {
           h1: 'أنا هاشم. أكتب الكود والنماذج وأصمّم.',
-          lede: 'متعدد التخصصات، أعمل في تقاطع البرمجة والاقتصاد والتصميم الجرافيكي. هنا تلتقي الثلاثة.',
+          lede: 'طالب في جامعة نيويورك يبني البرمجيات والنماذج الاقتصادية والهويات البصرية، بين الرياض ونيويورك.',
         },
       ],
     },
@@ -140,19 +140,19 @@ export const translations = {
     },
 
     about: {
-      bio1: 'طالب في جامعة نيويورك أعمل في تقاطع البرمجة والاقتصاد والتصميم الجرافيكي.',
-      bio2: 'أهتم بالحرفة، والوضوح، وصناعة عمل ذي معنى عبر التخصصات.',
+      bio1: 'طالب في جامعة نيويورك، أبني تطبيقات وأنظمة، وأشتغل على النماذج الاقتصادية، وأصمّم الهويات البصرية.',
+      bio2: 'تعجبني المشاريع التي تُجبر جانب البرمجة وجانب التصميم على الاتفاق.',
       meta: {
         based: 'الموقع',
-        basedValue: 'الرياض ↔ نيويورك',
+        basedValue: 'الرياض ونيويورك',
         currently: 'حالياً',
         currentlyValue: 'جامعة نيويورك',
         tools: 'الأدوات',
-        toolsValue: 'الكود، النماذج، التصميم',
+        toolsValue: 'C، جافا، بايثون، R، رياكت',
         elsewhere: 'في أماكن أخرى',
       },
       resumeCta: 'استكشف سيرتي التفاعلية',
-      resumeBlurb: 'خط زمني تفاعلي لأماكن دراستي ومشاريعي ومسابقاتي — من الرياض إلى نيويورك.',
+      resumeBlurb: 'خط زمني تفاعلي لأماكن دراستي ومشاريعي ومسابقاتي، من الرياض إلى نيويورك.',
     },
 
     legal: {
@@ -174,11 +174,11 @@ export const translations = {
       messagePlaceholder: 'وش في بالك؟',
       send: 'إرسال الرسالة',
       sending: 'جارٍ الإرسال…',
-      success: 'شكراً — وصلتني رسالتك، وبأرد عليك قريباً.',
+      success: 'شكراً، وصلتني رسالتك، وبأرد عليك قريباً.',
       errNet: 'تعذّر الإرسال. تحقق من اتصالك وحاول مرة أخرى.',
       errEmail: 'البريد الإلكتروني غير صحيح.',
       errShort: 'رجاءً اكتب رسالة أطول شوي.',
-      errRate: 'رسائل كثيرة الحين — حاول بعد شوي.',
+      errRate: 'رسائل كثيرة الحين، حاول بعد شوي.',
       errGen: 'صار خطأ ما. حاول مرة أخرى.',
       required: 'رجاءً اكتب اسمك وبريدك ورسالتك.',
       another: 'إرسال رسالة أخرى',

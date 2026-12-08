@@ -5,8 +5,8 @@ import { useLanguage } from '../LanguageContext';
 
 const CERTS = [
   {
-    name: { en: 'Future Seekers — Product Manager Nanodegree', ar: 'Future Seekers — شهادة مدير المنتج' },
-    issuer: { en: 'Udacity · Misk Foundation', ar: 'يوداسيتي · مؤسسة مسك' },
+    name: { en: 'Future Seekers: Product Manager Nanodegree', ar: 'Future Seekers: شهادة مدير المنتج' },
+    issuer: { en: 'Udacity, Misk Foundation', ar: 'يوداسيتي، مؤسسة مسك' },
     date: { en: 'Oct 2021', ar: 'أكتوبر ٢٠٢١' },
     href: 'https://www.udacity.com/certificate/TGGKRCC7',
   },
@@ -69,7 +69,7 @@ export default function Certifications() {
                   <h3 className="certs__name">{isEn ? c.name.en : c.name.ar}</h3>
                   {c.issuer && <p className="certs__issuer">{isEn ? c.issuer.en : c.issuer.ar}</p>}
                   {c.date && <p className="certs__date">{isEn ? c.date.en : c.date.ar}</p>}
-                  {c.href && <p className="certs__view">{isEn ? 'View credential ↗' : 'عرض الشهادة ↗'}</p>}
+                  {c.href && <p className="certs__view">{isEn ? 'View credential' : 'عرض الشهادة'}</p>}
                 </div>
               </Tag>
             </li>

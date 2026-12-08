@@ -1,4 +1,3 @@
-import TopBar from '../components/TopBar';
 import { useLanguage } from '../LanguageContext';
 
 /* PhotoPage — shows a photo alone on the site's purple page: the mentoring photo
@@ -18,19 +17,19 @@ const STORIES = {
       ar: 'شكرٌ خاص أيضاً لهاشم، الذي اعتنى بفريقنا كمرشدٍ على مدى ٩ أيام خير عناية!',
     },
     source: {
-      label: { en: 'Friends of the Chemistry Olympiad (FChO) · @fcho_e.v', ar: 'أصدقاء أولمبياد الكيمياء (FChO) · @fcho_e.v' },
+      label: { en: 'Friends of the Chemistry Olympiad (FChO), @fcho_e.v', ar: 'أصدقاء أولمبياد الكيمياء (FChO)، @fcho_e.v' },
       to: 'story/icho',
     },
   },
   icho: {
     src: '/images/icho-story.jpg',
     alt: {
-      en: 'Friends of the Chemistry Olympiad — Instagram story',
-      ar: 'أصدقاء أولمبياد الكيمياء — قصة إنستغرام',
+      en: 'Friends of the Chemistry Olympiad, Instagram story',
+      ar: 'أصدقاء أولمبياد الكيمياء، قصة إنستغرام',
     },
     caption: {
-      en: 'The original Instagram story · Friends of the Chemistry Olympiad (FChO), 56th IChO, Riyadh 2024',
-      ar: 'قصة إنستغرام الأصلية · أصدقاء أولمبياد الكيمياء (FChO)، أولمبياد الكيمياء الدولي الـ٥٦، الرياض ٢٠٢٤',
+      en: 'The original Instagram story, Friends of the Chemistry Olympiad (FChO), 56th IChO, Riyadh 2024',
+      ar: 'قصة إنستغرام الأصلية، أصدقاء أولمبياد الكيمياء (FChO)، أولمبياد الكيمياء الدولي الـ٥٦، الرياض ٢٠٢٤',
     },
   },
 };
@@ -57,11 +56,10 @@ function PhotoPage({ slug }) {
   const { lang } = useLanguage();
   const isEn = lang === 'en';
   const story = STORIES[slug];
-  const back = isEn ? '← Back to my journey' : 'العودة إلى رحلتي ←';
+  const back = isEn ? 'Back to my journey' : 'العودة إلى رحلتي';
 
   return (
     <>
-      <TopBar />
       <main id="main-content" tabIndex={-1}>
         <div className="breadcrumb">
           <a href={`/${lang}`}>{isEn ? 'Home' : 'الرئيسية'}</a>
@@ -90,7 +88,7 @@ function PhotoPage({ slug }) {
               {story.source && (
                 <p className="photopage__src">
                   <a href={`/${lang}/${story.source.to}`}>
-                    — {isEn ? story.source.label.en : story.source.label.ar}<span aria-hidden="true"> {isEn ? '→' : '←'}</span>
+                   , {isEn ? story.source.label.en : story.source.label.ar}
                   </a>
                 </p>
               )}
